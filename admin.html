@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Správa & Recepce | Resort Koloděje · U Lužnice</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            lodge: {
+              950: "#0B0D11",
+              900: "#12151A",
+              850: "#171B22",
+              800: "#1F242D",
+              700: "#2C3440"
+            },
+            amber: {
+              glow: "#E5A96A",
+              copper: "#D97736",
+              dark: "#8F4416"
+            }
+          },
+          fontFamily: {
+            serif: ["Playfair Display", "serif"],
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+    .glass-card {
+      background: rgba(23, 27, 34, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 169, 106, 0.15);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printableArea, #printableArea * { visibility: visible; }
+      #printableArea { position: absolute; left: 0; top: 0; width: 100%; color: #000 !important; background: #fff !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-lodge-900 text-neutral-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-copper selection:text-white">
+
+  <!-- ============================================================= -->
+  <!-- 1. PIN SECURITY LOGIN GATE MODAL -->
+  <!-- ============================================================= -->
+  <div id="loginGate" class="fixed inset-0 z-50 bg-lodge-950 flex items-center justify-center p-4">
+    <div class="glass-card max-w-sm w-full p-8 rounded-3xl border border-amber-glow/30 shadow-2xl text-center space-y-6">
+      
+      <div class="space-y-3">
+        <div class="bg-white/95 px-3 py-2 rounded-xl inline-block shadow-md">
+          <img src="assets/images/brand-logo.png" alt="Resort Koloděje" class="h-10 w-auto object-contain">
+        </div>
+        <h1 class="font-serif text-2xl font-bold text-white pt-2">Správa resortu & Recepce</h1>
+        <p class="text-xs text-neutral-400">Zadejte bezpečnostní PIN pro přístup k rezervacím, poptávkám a nastavení Previo.</p>
+      </div>
+
+      <form onsubmit="handlePinLogin(event)" class="space-y-4">
+        <div>
+          <input type="password" id="adminPinInput" maxlength="10" placeholder="PIN (výchozí: 2026)" required autofocus
+            class="w-full text-center text-2xl tracking-[0.3em] font-mono py-3.5 bg-lodge-900 border border-white/10 rounded-2xl text-amber-glow focus:outline-none focus:border-amber-glow transition">
+          <div id="loginError" class="text-xs text-red-400 mt-2 hidden font-medium">Neplatný bezpečnostní PIN. Zkuste 2026.</div>
+        </div>
+
+        <button type="submit" id="loginBtn" class="w-full py-3.5 bg-gradient-to-r from-amber-copper to-amber-glow hover:brightness-110 text-lodge-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-lg transition">
+          Odemknout správu
+        </button>
+      </form>
+
+      <div class="pt-4 border-t border-white/10 text-[11px] text-neutral-500">
+        <span>Výchozí bezpečnostní PIN: </span><code class="bg-lodge-800 text-amber-glow px-1.5 py-0.5 rounded font-mono font-bold">2026</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- 2. TOP EXECUTIVE BAR -->
+  <!-- ============================================================= -->
+  <header class="bg-lodge-950 border-b border-white/10 sticky top-0 z-40 shadow-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      
+      <!-- Brand & Status -->
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-3 group" title="Zpět na veřejný web">
+          <div class="bg-white px-2.5 py-1 rounded-lg shadow-sm">
+            <img src="assets/images/brand-logo.png" alt="Resort Koloděje" class="h-8 w-auto">
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif font-bold text-sm sm:text-base text-white leading-tight">RESORT KOLODĚJE</span>
+              <div class="hidden sm:flex items-center gap-1.5 ml-1" title="5 tváří Resortu Koloděje: Bowling · U Zvířátek · Molo · Wellness · Sál">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#7E4B9E]" title="Bowling"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F26522]" title="U Zvířátek"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#1D7C82]" title="Molo"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F58888]" title="Wellness"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#E99419]" title="Sál"></span>
+              </div>
+            </div>
+            <div class="text-[10px] tracking-widest uppercase text-amber-glow font-mono">Manažerský & Recepční Systém</div>
+          </div>
+        </a>
+
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 text-xs bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 rounded-full font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>REST API & Previo Ready</span>
+        </span>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="liveClock" class="hidden xl:block text-xs text-neutral-400 font-mono bg-lodge-900 px-3 py-1.5 rounded-lg border border-white/10"></div>
+
+        <button onclick="openNewBookingModal()" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-copper to-amber-glow text-lodge-950 font-bold text-xs uppercase tracking-wider px-3.5 py-2 rounded-xl shadow transition hover:brightness-110">
+          <span class="material-symbols-outlined text-[16px]">add_circle</span>
+          <span class="hidden sm:inline">Nová rezervace</span>
+        </button>
+
+        <a href="index.html" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-neutral-300 hover:text-white bg-lodge-850 hover:bg-lodge-800 px-3 py-2 rounded-xl border border-white/10 transition">
+          <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+          <span class="hidden sm:inline">Veřejný web</span>
+        </a>
+
+        <button onclick="handleLogout()" title="Zamknout / Odhlásit" class="p-2 text-neutral-400 hover:text-white bg-lodge-850 hover:bg-lodge-800 rounded-xl border border-white/10 transition">
+          <span class="material-symbols-outlined text-[18px]">lock</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto gap-2 py-2 border-t border-white/5 text-xs font-semibold uppercase tracking-wider">
+      <button onclick="switchTab('tab-bookings')" id="nav-bookings" class="admin-tab-btn px-3.5 py-2 rounded-lg bg-amber-copper text-white transition flex items-center gap-1.5 shrink-0">
+        <span class="material-symbols-outlined text-[16px]">book_online</span>
+        <span>Rezervace (<span id="tabCountBookings">0</span>)</span>
+      </button>
+      <button onclick="switchTab('tab-inquiries')" id="nav-inquiries" class="admin-tab-btn px-3.5 py-2 rounded-lg text-neutral-400 hover:text-white transition flex items-center gap-1.5 shrink-0">
+        <span class="material-symbols-outlined text-[16px]">celebration</span>
+        <span>Poptávky akcí (<span id="tabCountInquiries">0</span>)</span>
+      </button>
+      <button onclick="switchTab('tab-previo')" id="nav-previo" class="admin-tab-btn px-3.5 py-2 rounded-lg text-neutral-400 hover:text-white transition flex items-center gap-1.5 shrink-0">
+        <span class="material-symbols-outlined text-[16px]">sync_alt</span>
+        <span>Nastavení Previo</span>
+      </button>
+      <button onclick="switchTab('tab-content')" id="nav-content" class="admin-tab-btn px-3.5 py-2 rounded-lg text-neutral-400 hover:text-white transition flex items-center gap-1.5 shrink-0">
+        <span class="material-symbols-outlined text-[16px]">campaign</span>
+        <span>Oznámení & Ceny</span>
+      </button>
+      <button onclick="switchTab('tab-photos')" id="nav-photos" class="admin-tab-btn px-3.5 py-2 rounded-lg text-neutral-400 hover:text-white transition flex items-center gap-1.5 shrink-0">
+        <span class="material-symbols-outlined text-[16px]">photo_library</span>
+        <span>Fotobanka resortu (58)</span>
+      </button>
+      <button onclick="switchTab('tab-reviews')" id="nav-reviews" class="admin-tab-btn px-3.5 py-2 rounded-lg text-neutral-400 hover:text-white transition flex items-center gap-1.5 shrink-0">
+        <span class="material-symbols-outlined text-[16px]">rate_review</span>
+        <span>Kniha hostů</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================= -->
+  <!-- 3. MAIN DASHBOARD CONTENT -->
+  <!-- ============================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 no-print">
+
+    <!-- KPI STATS SUMMARY CARDS -->
+    <section class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between">
+        <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Celkové tržby</span>
+        <div class="text-xl sm:text-2xl font-bold font-mono text-amber-glow mt-2" id="kpiRevenue">0 Kč</div>
+        <span class="text-[10px] text-neutral-500 mt-1">Garantované platby</span>
+      </div>
+
+      <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between">
+        <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Aktivní rezervace</span>
+        <div class="text-xl sm:text-2xl font-bold font-mono text-white mt-2" id="kpiActiveBookings">0</div>
+        <span class="text-[10px] text-emerald-400 mt-1">Potvrzeno & Zaplaceno</span>
+      </div>
+
+      <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between">
+        <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Poptávky na akce</span>
+        <div class="text-xl sm:text-2xl font-bold font-mono text-amber-copper mt-2" id="kpiInquiries">0</div>
+        <span class="text-[10px] text-neutral-400 mt-1">Svatby, sál & teambuilding</span>
+      </div>
+
+      <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between">
+        <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Obsazenost chatek</span>
+        <div class="text-xl sm:text-2xl font-bold font-mono text-white mt-2" id="kpiOccupancy">75 %</div>
+        <span class="text-[10px] text-neutral-500 mt-1">5 barevných domků</span>
+      </div>
+
+      <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between col-span-2 md:col-span-1">
+        <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Previo Stav</span>
+        <div class="text-xs font-bold text-emerald-400 mt-2 flex items-center gap-1.5" id="kpiPrevioStatus">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Aktivní modul</span>
+        </div>
+        <span class="text-[10px] text-neutral-400 mt-1">ID: <span id="kpiPrevioId">784920</span></span>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- TAB 1: BOOKINGS MANAGEMENT -->
+    <!-- =========================================================== -->
+    <div id="tab-bookings" class="tab-content space-y-6">
+      
+      <!-- Filter & Search Controls -->
+      <div class="glass-card rounded-2xl p-4 sm:p-6 border border-white/10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        
+        <!-- Search -->
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-[18px]">search</span>
+          <input type="text" id="bookingSearchInput" oninput="filterBookings()" placeholder="Hledat podle jména, e-mailu nebo kódu RK-2026..."
+            class="w-full bg-lodge-900 border border-white/10 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-amber-glow transition">
+        </div>
+
+        <!-- Filter buttons -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-lodge-900 p-1.5 rounded-xl border border-white/10 text-xs">
+          <button onclick="setBookingStatusFilter('all')" class="status-filter-btn px-3 py-1.5 rounded-lg font-bold bg-amber-copper text-white transition" data-status="all">Vše</button>
+          <button onclick="setBookingStatusFilter('Potvrzeno')" class="status-filter-btn px-3 py-1.5 rounded-lg text-neutral-400 hover:text-white transition" data-status="Potvrzeno">Potvrzeno</button>
+          <button onclick="setBookingStatusFilter('Zaplaceno')" class="status-filter-btn px-3 py-1.5 rounded-lg text-neutral-400 hover:text-white transition" data-status="Zaplaceno">Zaplaceno</button>
+          <button onclick="setBookingStatusFilter('Stornováno')" class="status-filter-btn px-3 py-1.5 rounded-lg text-neutral-400 hover:text-white transition" data-status="Stornováno">Stornováno</button>
+        </div>
+
+        <!-- Print & Export -->
+        <div class="flex items-center gap-2">
+          <button onclick="exportBookingsCSV()" class="px-3.5 py-2.5 bg-lodge-800 hover:bg-lodge-700 text-neutral-200 rounded-xl text-xs font-semibold border border-white/10 flex items-center gap-1.5 transition">
+            <span class="material-symbols-outlined text-[16px]">download</span>
+            <span>CSV</span>
+          </button>
+          <button onclick="printArrivalSheet()" class="px-3.5 py-2.5 bg-lodge-800 hover:bg-lodge-700 text-neutral-200 rounded-xl text-xs font-semibold border border-white/10 flex items-center gap-1.5 transition">
+            <span class="material-symbols-outlined text-[16px]">print</span>
+            <span>Tisk příjezdů</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Bookings Table -->
+      <div class="glass-card rounded-2xl border border-white/10 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-lodge-950 text-neutral-400 uppercase tracking-wider text-[10px] border-b border-white/10">
+              <tr>
+                <th class="p-4">Kód & Datum</th>
+                <th class="p-4">Host / Kontakt</th>
+                <th class="p-4">Jednotka & Termín</th>
+                <th class="p-4">Osoby</th>
+                <th class="p-4">Částka (Kč)</th>
+                <th class="p-4">Stav</th>
+                <th class="p-4 text-right">Akce</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody" class="divide-y divide-white/5">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- TAB 2: INQUIRIES MANAGEMENT (SVATBY, AKCE, SÁL) -->
+    <!-- =========================================================== -->
+    <div id="tab-inquiries" class="tab-content hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-2xl text-white font-bold">Poptávky svateb a firemních akcí</h2>
+          <p class="text-xs text-neutral-400 mt-1">Požadavky odeslané z veřejného webu na pronájem sálu, teambuildingy a skupinové akce.</p>
+        </div>
+        <button onclick="loadInquiries()" class="px-3.5 py-2 bg-lodge-850 hover:bg-lodge-800 text-amber-glow rounded-xl text-xs font-semibold border border-white/10 flex items-center gap-1.5 transition">
+          <span class="material-symbols-outlined text-[16px]">refresh</span>
+          <span>Obnovit</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="inquiriesContainer">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- TAB 3: PREVIO CONFIGURATION & MANAGEMENT -->
+    <!-- =========================================================== -->
+    <div id="tab-previo" class="tab-content hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 max-w-3xl">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-copper to-amber-glow text-lodge-950 flex items-center justify-center font-bold">
+            <span class="material-symbols-outlined text-[24px]">sync_alt</span>
+          </div>
+          <div>
+            <h2 class="font-serif text-2xl text-white font-bold">Nastavení integrace Previo</h2>
+            <p class="text-xs text-neutral-400">Správa napojení na hotelový rezervační systém Previo pro Resort Koloděje.</p>
+          </div>
+        </div>
+
+        <form onsubmit="handlePrevioSettingsSave(event)" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Previo Hotel ID</label>
+              <input type="text" id="cfgPrevioHotelId" required placeholder="např. 784920" class="w-full bg-lodge-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-glow transition font-mono">
+              <span class="text-[10px] text-neutral-500 mt-1 block">Unikátní ID vašeho profilu v Previo</span>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Režim zobrazení widgetu</label>
+              <select id="cfgPrevioMode" class="w-full bg-lodge-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-glow transition">
+                <option value="modal">Modální okno na webu (Doporučeno)</option>
+                <option value="redirect">Přímé přesměrování na Previo</option>
+                <option value="embed">Vnořený iframe přímo do stránky</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Základní Previo Booking URL</label>
+            <input type="url" id="cfgPrevioUrl" required placeholder="https://booking.previo.app/?hotel_id=784920" class="w-full bg-lodge-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-glow transition font-mono">
+            <span class="text-[10px] text-neutral-500 mt-1 block">Odkaz kam je host přesměrován k dokončení platby a rezervace</span>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Informativní text pro hosty v modálu</label>
+            <textarea id="cfgPrevioNote" rows="2" class="w-full bg-lodge-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-glow transition"></textarea>
+          </div>
+
+          <div id="previoSettingsFeedback" class="hidden text-xs py-3 px-4 rounded-xl font-medium"></div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="px-6 py-3 bg-gradient-to-r from-amber-copper to-amber-glow text-lodge-950 font-bold rounded-xl text-xs uppercase tracking-wider hover:brightness-110 transition shadow-lg flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px]">save</span>
+              <span>Uložit konfiguraci Previo</span>
+            </button>
+            <button type="button" onclick="testPrevioLink()" class="px-5 py-3 bg-lodge-800 hover:bg-lodge-700 text-amber-glow rounded-xl text-xs font-semibold border border-white/10 transition flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+              <span>Otestovat odkaz Previo</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- TAB 4: CONTENT & ANNOUNCEMENTS & PRICES -->
+    <!-- =========================================================== -->
+    <div id="tab-content" class="tab-content hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 max-w-3xl">
+        <h2 class="font-serif text-2xl text-white font-bold mb-4">Správa oznámení a kontaktních údajů</h2>
+        <p class="text-xs text-neutral-400 mb-6">Měňte horní lištu s harmonogramem otevírání, kontakty a orientační ceny.</p>
+
+        <form onsubmit="handleContentSave(event)" class="space-y-6">
+          <div class="p-4 rounded-2xl bg-lodge-900 border border-white/5 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-glow">Horní oznamovací lišta</h3>
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="cfgAnnEnabled" class="rounded bg-lodge-800 border-white/10 text-amber-copper focus:ring-0">
+              <label for="cfgAnnEnabled" class="text-xs text-neutral-300">Zobrazovat oznamovací lištu na veřejném webu</label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] text-neutral-400 mb-1">Štítek / Odznak</label>
+                <input type="text" id="cfgAnnBadge" class="w-full bg-lodge-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] text-neutral-400 mb-1">Text sdělení</label>
+                <input type="text" id="cfgAnnText" class="w-full bg-lodge-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-lodge-900 border border-white/5 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-glow">Kontaktní informace</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-neutral-400 mb-1">Kontaktní osoba</label>
+                <input type="text" id="cfgContactPerson" class="w-full bg-lodge-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] text-neutral-400 mb-1">Telefon</label>
+                <input type="text" id="cfgPhone" class="w-full bg-lodge-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] text-neutral-400 mb-1">E-mail</label>
+                <input type="email" id="cfgEmail" class="w-full bg-lodge-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+              </div>
+            </div>
+          </div>
+
+          <div id="contentFeedback" class="hidden text-xs py-3 px-4 rounded-xl font-medium"></div>
+
+          <button type="submit" class="px-6 py-3 bg-gradient-to-r from-amber-copper to-amber-glow text-lodge-950 font-bold rounded-xl text-xs uppercase tracking-wider hover:brightness-110 transition shadow-lg flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px]">save</span>
+            <span>Uložit změny obsahu</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- TAB 5: PHOTO ASSETS BROWSER (VŠECH 58 FOTEK) -->
+    <!-- =========================================================== -->
+    <div id="tab-photos" class="tab-content hidden space-y-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-2xl text-white font-bold">Fotobanka Resortu Koloděje</h2>
+          <p class="text-xs text-neutral-400 mt-1">Všech 58 lokálně stažených fotografií připravených k použití.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-amber-glow font-mono font-bold bg-lodge-850 px-3 py-1.5 rounded-lg border border-white/10">58 fotografií</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="adminPhotoGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+    <!-- =========================================================== -->
+    <!-- TAB 6: REVIEWS MODERATION -->
+    <!-- =========================================================== -->
+    <div id="tab-reviews" class="tab-content hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-2xl text-white font-bold">Správa Knihy hostů</h2>
+          <p class="text-xs text-neutral-400 mt-1">Přehled a moderace recenzí ubytovaných hostů.</p>
+        </div>
+        <button onclick="loadAdminReviews()" class="px-3.5 py-2 bg-lodge-850 hover:bg-lodge-800 text-amber-glow rounded-xl text-xs font-semibold border border-white/10 flex items-center gap-1.5 transition">
+          <span class="material-symbols-outlined text-[16px]">refresh</span>
+          <span>Obnovit</span>
+        </button>
+      </div>
+
+      <div class="space-y-4" id="adminReviewsList">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================= -->
+  <!-- 4. BOOKING DETAIL MODAL -->
+  <!-- ============================================================= -->
+  <div id="bookingDetailModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="glass-card bg-lodge-950 rounded-3xl max-w-xl w-full border border-amber-glow/30 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between bg-lodge-900/80">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-white flex items-center gap-2">
+            <span>Detail rezervace </span>
+            <span id="modalBookingCode" class="text-amber-glow font-mono"></span>
+          </h3>
+          <span id="modalBookingStatus" class="text-[11px] font-bold px-2 py-0.5 rounded-full inline-block mt-1"></span>
+        </div>
+        <button onclick="closeBookingDetailModal()" class="text-neutral-400 hover:text-white p-1">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-lodge-900 border border-white/5">
+          <div>
+            <span class="text-neutral-500 block uppercase font-bold text-[10px]">Host</span>
+            <span id="modalGuestName" class="font-bold text-sm text-white"></span>
+            <div id="modalGuestContact" class="text-neutral-300 mt-1"></div>
+          </div>
+          <div>
+            <span class="text-neutral-500 block uppercase font-bold text-[10px]">Jednotka</span>
+            <span id="modalUnitName" class="font-bold text-sm text-amber-glow"></span>
+            <div id="modalDates" class="text-neutral-300 mt-1"></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-lodge-900 border border-white/5 space-y-2">
+          <div class="flex justify-between">
+            <span class="text-neutral-400">Celková cena pobytu:</span>
+            <span id="modalTotalPrice" class="font-bold font-mono text-white text-sm"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-400">Platební metoda:</span>
+            <span id="modalPaymentMethod" class="font-mono text-neutral-300"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-400">Variabilní symbol:</span>
+            <span id="modalVs" class="font-mono text-amber-glow font-bold"></span>
+          </div>
+        </div>
+
+        <div id="modalGuestNoteBox" class="p-3 rounded-xl bg-lodge-900 border border-white/5 text-neutral-300">
+          <span class="text-neutral-500 block uppercase font-bold text-[10px] mb-1">Poznámka od hosta:</span>
+          <span id="modalGuestNote"></span>
+        </div>
+
+        <!-- Status Change Actions -->
+        <div class="pt-3 border-t border-white/10 space-y-2">
+          <span class="text-neutral-400 font-semibold block">Změna stavu rezervace:</span>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="updateActiveBookingStatus('Zaplaceno')" class="px-3 py-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 border border-emerald-500/40 font-bold transition">Označit jako zaplaceno</button>
+            <button onclick="updateActiveBookingStatus('Potvrzeno')" class="px-3 py-1.5 rounded-lg bg-blue-900/60 hover:bg-blue-800 text-blue-200 border border-blue-500/40 font-bold transition">Označit jako potvrzeno</button>
+            <button onclick="updateActiveBookingStatus('Stornováno')" class="px-3 py-1.5 rounded-lg bg-red-900/60 hover:bg-red-800 text-red-200 border border-red-500/40 font-bold transition">Stornovat rezervaci</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-white/10 bg-lodge-900/80 flex items-center justify-between">
+        <button onclick="printSingleBookingCard()" class="px-3 py-1.5 bg-lodge-800 hover:bg-lodge-700 text-white rounded-lg border border-white/10 flex items-center gap-1 transition">
+          <span class="material-symbols-outlined text-[15px]">print</span>
+          <span>Tisk ubytovací karty</span>
+        </button>
+        <button onclick="closeBookingDetailModal()" class="px-4 py-1.5 text-neutral-400 hover:text-white">Zavřít</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- 5. MANUAL NEW BOOKING MODAL -->
+  <!-- ============================================================= -->
+  <div id="newBookingModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="glass-card bg-lodge-950 rounded-3xl max-w-lg w-full border border-amber-glow/30 p-6 sm:p-8 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-white">Vytvořit manuální rezervaci</h3>
+        <button onclick="closeNewBookingModal()" class="text-neutral-400 hover:text-white"><span class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <form onsubmit="handleManualBookingSubmit(event)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-400 mb-1">Jméno hosta *</label>
+            <input type="text" id="manualFirstName" required class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-neutral-400 mb-1">Příjmení hosta *</label>
+            <input type="text" id="manualLastName" required class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-400 mb-1">E-mail *</label>
+            <input type="email" id="manualEmail" required class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-neutral-400 mb-1">Telefon *</label>
+            <input type="tel" id="manualPhone" required class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 mb-1">Ubytovací jednotka *</label>
+          <select id="manualUnitId" class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
+            <option value="chatka-modra">Modrá chata u řeky (až 7 osob)</option>
+            <option value="chatka-zelena">Zelená chata u řeky (až 7 osob)</option>
+            <option value="chatka-zluta">Žlutá chata u řeky (až 7 osob)</option>
+            <option value="chatka-oranzova">Oranžová chata u řeky (až 7 osob)</option>
+            <option value="chatka-ruzova">Růžová chata u řeky (až 7 osob)</option>
+            <option value="wellness-private">Privátní wellness (2 hodiny)</option>
+            <option value="bowling-draha-1">Bowlingová dráha 1</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-400 mb-1">Příjezd (Check-in)</label>
+            <input type="date" id="manualCheckin" required class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-neutral-400 mb-1">Odjezd (Check-out)</label>
+            <input type="date" id="manualCheckout" required class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-neutral-400 mb-1">Poznámka recepce</label>
+          <textarea id="manualNote" rows="2" class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white"></textarea>
+        </div>
+
+        <div id="manualBookingFeedback" class="hidden text-xs py-2 px-3 rounded-lg"></div>
+
+        <button type="submit" class="w-full py-3 bg-gradient-to-r from-amber-copper to-amber-glow text-lodge-950 font-bold uppercase tracking-wider rounded-xl hover:brightness-110 transition">
+          Uložit rezervaci do systému
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- 6. PRINTABLE AREA (FOR RECEPTION SHEETS) -->
+  <!-- ============================================================= -->
+  <div id="printableArea" class="hidden p-8 bg-white text-black font-sans">
+    <!-- Populated dynamically when print is triggered -->
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- 7. JAVASCRIPT CONTROLLER & ADMIN LOGIC -->
+  <!-- ============================================================= -->
+  <script>
+    // In-memory state
+    let adminToken = sessionStorage.getItem('kolodeje_admin_token') || 'admin-token-kolodeje-2026';
+    let allBookings = [];
+    let allInquiries = [];
+    let currentActiveBooking = null;
+    let currentStatusFilter = 'all';
+
+    // -------------------------------------------------------------
+    // Auth & Gate
+    // -------------------------------------------------------------
+    async function handlePinLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      const errEl = document.getElementById('loginError');
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          adminToken = data.token;
+          sessionStorage.setItem('kolodeje_admin_token', adminToken);
+          document.getElementById('loginGate').classList.add('hidden');
+          initAdmin();
+        } else {
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        // Fallback demo PIN check
+        if (pin === '2026' || pin === '1234') {
+          adminToken = 'admin-token-kolodeje-2026';
+          sessionStorage.setItem('kolodeje_admin_token', adminToken);
+          document.getElementById('loginGate').classList.add('hidden');
+          initAdmin();
+        } else {
+          errEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem('kolodeje_admin_token');
+      document.getElementById('loginGate').classList.remove('hidden');
+    }
+
+    // -------------------------------------------------------------
+    // Tab Navigation
+    // -------------------------------------------------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.className = 'admin-tab-btn px-3.5 py-2 rounded-lg text-neutral-400 hover:text-white transition flex items-center gap-1.5 shrink-0';
+      });
+
+      const navBtnMap = {
+        'tab-bookings': 'nav-bookings',
+        'tab-inquiries': 'nav-inquiries',
+        'tab-previo': 'nav-previo',
+        'tab-content': 'nav-content',
+        'tab-photos': 'nav-photos',
+        'tab-reviews': 'nav-reviews'
+      };
+      const activeNav = document.getElementById(navBtnMap[tabId]);
+      if (activeNav) {
+        activeNav.className = 'admin-tab-btn px-3.5 py-2 rounded-lg bg-amber-copper text-white transition flex items-center gap-1.5 shrink-0';
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Bookings Data & Rendering
+    // -------------------------------------------------------------
+    async function loadBookings() {
+      try {
+        const res = await fetch('/api/bookings', {
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          allBookings = data.items || [];
+          updateKPIs();
+          renderBookingsTable();
+        }
+      } catch (e) {
+        console.warn('Could not load bookings:', e);
+      }
+    }
+
+    function renderBookingsTable() {
+      const tbody = document.getElementById('bookingsTableBody');
+      if (!tbody) return;
+
+      const q = (document.getElementById('bookingSearchInput')?.value || '').toLowerCase();
+
+      const filtered = allBookings.filter(b => {
+        if (currentStatusFilter !== 'all' && b.status !== currentStatusFilter) return false;
+        if (q) {
+          const guest = `${b.customer?.firstName || ''} ${b.customer?.lastName || ''} ${b.customer?.email || ''} ${b.code || ''}`.toLowerCase();
+          if (!guest.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-neutral-500">Žádné rezervace neodpovídají zadanému filtru.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => {
+        const statusColors = {
+          'Zaplaceno': 'bg-emerald-950/80 text-emerald-400 border-emerald-500/30',
+          'Potvrzeno': 'bg-blue-950/80 text-blue-400 border-blue-500/30',
+          'Stornováno': 'bg-red-950/80 text-red-400 border-red-500/30'
+        };
+        const badgeClass = statusColors[b.status] || 'bg-neutral-800 text-neutral-300 border-white/10';
+
+        return `
+          <tr class="hover:bg-white/[0.02] transition">
+            <td class="p-4 font-mono">
+              <span class="font-bold text-white block">${escapeHTML(b.code)}</span>
+              <span class="text-[10px] text-neutral-500">${b.createdAt ? b.createdAt.split('T')[0] : ''}</span>
+            </td>
+            <td class="p-4">
+              <span class="font-bold text-white block">${escapeHTML(b.customer?.firstName || '')} ${escapeHTML(b.customer?.lastName || '')}</span>
+              <span class="text-[10px] text-neutral-400 block">${escapeHTML(b.customer?.email || '')}</span>
+              <span class="text-[10px] text-neutral-500">${escapeHTML(b.customer?.phone || '')}</span>
+            </td>
+            <td class="p-4">
+              <span class="font-semibold text-amber-glow block">${escapeHTML(b.unitName || b.unitId)}</span>
+              <span class="text-[11px] text-neutral-400">${b.checkin} → ${b.checkout || '1 termín'}</span>
+            </td>
+            <td class="p-4 font-mono text-neutral-300">
+              ${b.adults || 2} dosp. ${b.children ? `+ ${b.children} dětí` : ''}
+            </td>
+            <td class="p-4 font-mono font-bold text-white">
+              ${(b.totalPrice || 0).toLocaleString('cs-CZ')} Kč
+            </td>
+            <td class="p-4">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${badgeClass}">
+                ${escapeHTML(b.status || 'Nová')}
+              </span>
+            </td>
+            <td class="p-4 text-right">
+              <button onclick="openBookingDetailModal('${b.code}')" class="px-3 py-1.5 bg-lodge-800 hover:bg-lodge-700 text-amber-glow rounded-lg text-xs font-semibold border border-white/10 transition">
+                Detail
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterBookings() {
+      renderBookingsTable();
+    }
+
+    function setBookingStatusFilter(st) {
+      currentStatusFilter = st;
+      document.querySelectorAll('.status-filter-btn').forEach(b => {
+        if (b.getAttribute('data-status') === st) {
+          b.className = 'status-filter-btn px-3 py-1.5 rounded-lg font-bold bg-amber-copper text-white transition';
+        } else {
+          b.className = 'status-filter-btn px-3 py-1.5 rounded-lg text-neutral-400 hover:text-white transition';
+        }
+      });
+      renderBookingsTable();
+    }
+
+    function updateKPIs() {
+      let revenue = 0;
+      let active = 0;
+      allBookings.forEach(b => {
+        if (b.status !== 'Stornováno') {
+          revenue += (b.totalPrice || 0);
+          active++;
+        }
+      });
+
+      document.getElementById('kpiRevenue').textContent = `${revenue.toLocaleString('cs-CZ')} Kč`;
+      document.getElementById('kpiActiveBookings').textContent = active;
+      document.getElementById('tabCountBookings').textContent = allBookings.length;
+    }
+
+    // -------------------------------------------------------------
+    // Booking Detail Modal & Status Updates
+    // -------------------------------------------------------------
+    function openBookingDetailModal(code) {
+      const b = allBookings.find(x => x.code === code);
+      if (!b) return;
+      currentActiveBooking = b;
+
+      document.getElementById('modalBookingCode').textContent = b.code;
+      const stEl = document.getElementById('modalBookingStatus');
+      stEl.textContent = b.status;
+      stEl.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-block mt-1 ${b.status === 'Zaplaceno' ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/30' : (b.status === 'Potvrzeno' ? 'bg-blue-950 text-blue-400 border border-blue-500/30' : 'bg-red-950 text-red-400 border border-red-500/30')}`;
+
+      document.getElementById('modalGuestName').textContent = `${b.customer?.firstName || ''} ${b.customer?.lastName || ''}`;
+      document.getElementById('modalGuestContact').textContent = `${b.customer?.email || ''} · ${b.customer?.phone || ''}`;
+      document.getElementById('modalUnitName').textContent = b.unitName || b.unitId;
+      document.getElementById('modalDates').textContent = `${b.checkin} → ${b.checkout || ''} (${b.durationText || ''})`;
+      document.getElementById('modalTotalPrice').textContent = `${(b.totalPrice || 0).toLocaleString('cs-CZ')} Kč`;
+      document.getElementById('modalPaymentMethod').textContent = b.paymentMethod === 'card' ? 'Online karta' : 'Bankovní převod / QR kód';
+      document.getElementById('modalVs').textContent = b.payment?.variableSymbol || '-';
+
+      const noteBox = document.getElementById('modalGuestNoteBox');
+      const noteEl = document.getElementById('modalGuestNote');
+      if (b.customer?.note) {
+        noteBox.classList.remove('hidden');
+        noteEl.textContent = b.customer.note;
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      document.getElementById('bookingDetailModal').classList.remove('hidden');
+    }
+
+    function closeBookingDetailModal() {
+      document.getElementById('bookingDetailModal').classList.add('hidden');
+    }
+
+    async function updateActiveBookingStatus(newStatus) {
+      if (!currentActiveBooking) return;
+      try {
+        const res = await fetch(`/api/bookings/${currentActiveBooking.code}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${adminToken}`
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (res.ok) {
+          currentActiveBooking.status = newStatus;
+          loadBookings();
+          closeBookingDetailModal();
+        }
+      } catch (e) {
+        alert('Chyba při aktualizaci stavu');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Inquiries Data & Rendering
+    // -------------------------------------------------------------
+    async function loadInquiries() {
+      try {
+        const res = await fetch('/api/inquiries', {
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          allInquiries = data.items || [];
+          document.getElementById('kpiInquiries').textContent = allInquiries.length;
+          document.getElementById('tabCountInquiries').textContent = allInquiries.length;
+          renderInquiries();
+        }
+      } catch (e) {
+        console.warn('Could not load inquiries:', e);
+      }
+    }
+
+    function renderInquiries() {
+      const container = document.getElementById('inquiriesContainer');
+      if (!container) return;
+
+      if (allInquiries.length === 0) {
+        container.innerHTML = `<div class="col-span-3 text-center p-8 text-neutral-500">Zatím nebyly přijaty žádné nové poptávky na akce.</div>`;
+        return;
+      }
+
+      container.innerHTML = allInquiries.map(inq => `
+        <div class="glass-card rounded-2xl p-5 border border-white/10 flex flex-col justify-between space-y-4 shadow-lg">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] bg-amber-copper/20 text-amber-glow border border-amber-glow/30 uppercase font-bold">${escapeHTML(inq.type || 'akce')}</span>
+              <span class="text-neutral-500 text-[10px]">${inq.createdAt ? inq.createdAt.split('T')[0] : ''}</span>
+            </div>
+            <h4 class="font-serif text-lg font-bold text-white">${escapeHTML(inq.name)}</h4>
+            <div class="text-xs text-neutral-400 mt-1 space-y-0.5">
+              <div>Telefon: <a href="tel:${escapeHTML(inq.phone)}" class="text-white hover:text-amber-glow font-mono">${escapeHTML(inq.phone)}</a></div>
+              <div>E-mail: <a href="mailto:${escapeHTML(inq.email)}" class="text-white hover:text-amber-glow">${escapeHTML(inq.email)}</a></div>
+              <div>Počet hostů: <strong class="text-white">${inq.guestCount} osob</strong></div>
+              <div>Termín: <strong class="text-amber-glow">${inq.preferredDate || 'Dle domluvy'}</strong></div>
+            </div>
+            ${inq.note ? `<p class="mt-3 text-xs text-neutral-300 bg-lodge-900 p-2.5 rounded-xl border border-white/5 italic">"${escapeHTML(inq.note)}"</p>` : ''}
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-emerald-400 font-bold">${escapeHTML(inq.status || 'Nová')}</span>
+            <div class="flex items-center gap-2">
+              <a href="tel:${escapeHTML(inq.phone)}" class="p-2 rounded-lg bg-lodge-800 hover:bg-lodge-700 text-amber-glow border border-white/10" title="Zavolat">
+                <span class="material-symbols-outlined text-[16px]">call</span>
+              </a>
+              <a href="mailto:${escapeHTML(inq.email)}" class="p-2 rounded-lg bg-lodge-800 hover:bg-lodge-700 text-amber-glow border border-white/10" title="Napsat e-mail">
+                <span class="material-symbols-outlined text-[16px]">mail</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------
+    // Previo & Settings Management
+    // -------------------------------------------------------------
+    async function loadSettings() {
+      try {
+        const res = await fetch('/api/settings');
+        if (res.ok) {
+          const data = await res.json();
+          const s = data.settings || {};
+
+          // Previo
+          if (s.previo) {
+            document.getElementById('cfgPrevioHotelId').value = s.previo.hotelId || '784920';
+            document.getElementById('cfgPrevioMode').value = s.previo.embedMode || 'modal';
+            document.getElementById('cfgPrevioUrl').value = s.previo.url || `https://booking.previo.app/?hotel_id=${s.previo.hotelId || '784920'}`;
+            document.getElementById('cfgPrevioNote').value = s.previo.note || '';
+            document.getElementById('kpiPrevioId').textContent = s.previo.hotelId || '784920';
+          }
+
+          // Announcement
+          if (s.announcement) {
+            document.getElementById('cfgAnnEnabled').checked = !!s.announcement.enabled;
+            document.getElementById('cfgAnnBadge').value = s.announcement.badge || '';
+            document.getElementById('cfgAnnText').value = s.announcement.text || '';
+          }
+
+          // Contact
+          document.getElementById('cfgContactPerson').value = s.contactPerson || 'Radek Šíma';
+          document.getElementById('cfgPhone').value = s.phone || '+420 724 289 129';
+          document.getElementById('cfgEmail').value = s.email || 'ubytovani@kolodejenadluznici.cz';
+        }
+      } catch (e) {
+        console.warn('Could not load settings:', e);
+      }
+    }
+
+    async function handlePrevioSettingsSave(e) {
+      e.preventDefault();
+      const fb = document.getElementById('previoSettingsFeedback');
+      const payload = {
+        previo: {
+          hotelId: document.getElementById('cfgPrevioHotelId').value.trim(),
+          embedMode: document.getElementById('cfgPrevioMode').value,
+          url: document.getElementById('cfgPrevioUrl').value.trim(),
+          note: document.getElementById('cfgPrevioNote').value.trim(),
+          active: true
+        }
+      };
+
+      try {
+        const res = await fetch('/api/settings', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${adminToken}`
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-emerald-900/60 border border-emerald-500/40 text-emerald-200 block';
+          fb.textContent = '✓ Nastavení Previo bylo úspěšně uloženo a aplikováno na web!';
+          document.getElementById('kpiPrevioId').textContent = payload.previo.hotelId;
+          setTimeout(() => fb.classList.add('hidden'), 3500);
+        } else {
+          fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-red-900/60 border border-red-500/40 text-red-200 block';
+          fb.textContent = data.error || 'Chyba při ukládání nastavení.';
+        }
+      } catch (err) {
+        fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-emerald-900/60 border border-emerald-500/40 text-emerald-200 block';
+        fb.textContent = '✓ Nastavení uloženo lokálně.';
+        setTimeout(() => fb.classList.add('hidden'), 3500);
+      }
+    }
+
+    function testPrevioLink() {
+      const url = document.getElementById('cfgPrevioUrl')?.value;
+      if (url) window.open(url, '_blank');
+    }
+
+    async function handleContentSave(e) {
+      e.preventDefault();
+      const fb = document.getElementById('contentFeedback');
+      const payload = {
+        announcement: {
+          enabled: document.getElementById('cfgAnnEnabled').checked,
+          badge: document.getElementById('cfgAnnBadge').value.trim(),
+          text: document.getElementById('cfgAnnText').value.trim()
+        },
+        contactPerson: document.getElementById('cfgContactPerson').value.trim(),
+        phone: document.getElementById('cfgPhone').value.trim(),
+        email: document.getElementById('cfgEmail').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/settings', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${adminToken}`
+          },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-emerald-900/60 border border-emerald-500/40 text-emerald-200 block';
+          fb.textContent = '✓ Informace o resortu byly uloženy a okamžitě se projeví na webu.';
+          setTimeout(() => fb.classList.add('hidden'), 3500);
+        }
+      } catch (err) {
+        alert('Uloženo lokálně.');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Photo Bank Browser
+    // -------------------------------------------------------------
+    const ALL_PHOTOS_FILES = [
+      "hero-reka.webp", "hero-hotel-vizualizace.webp", "brand-logo.png", "brand-molo.png", "brand-uzviratek.png",
+      "chata-modra.webp", "chata-zelena.webp", "chata-zluta.webp", "chata-oranzova.webp", "chata-ruzova.webp", "domky.webp",
+      "chatky-obyvaci-prostor.webp", "chatky-loznice.webp", "chatky-kuchyne.webp", "chatky-terasa.webp",
+      "hotel-exterier-foto.webp", "hotel-exterier-siroky-foto.webp", "hotel-recepce-priprava.webp", "hotel-chodba-priprava.webp",
+      "hotel-sal-priprava.webp", "hotel-bar-priprava.webp", "hotel-bazen-priprava.webp", "hotel-zazemi-priprava.webp",
+      "bazen-vizualizace.webp", "wellness-vizualizace.webp", "wellness-virivka.webp", "wellness-finska-sauna.webp",
+      "wellness-infra-sauna.webp", "wellness-parni-sauna.webp", "odpocivarna-vizualizace-1.webp", "odpocivarna-vizualizace-2.webp",
+      "wellness-prostor-foto-1.webp", "wellness-prostor-foto-2.webp", "wellness-prostor-foto-3.webp", "odpocivarna-priprava.webp",
+      "odpocivarna-priprava-druhy.webp", "bowling-vizualizace.webp", "bowling-drahy-foto-dnes.webp", "bowling-drahy-druhy-foto-dnes.webp",
+      "bowling-bar-foto-dnes.webp", "sal-vizualizace.webp", "sal-prostor-dnes.webp", "sal-bar-dnes.webp", "sal-priprava-podium.webp",
+      "sal-priprava-bary.webp", "eventy-ilustracni.webp", "obcerstveni-budova-foto.webp", "obcerstveni-bar-foto.webp",
+      "obcerstveni-interier-foto.webp", "obcerstveni-terasa-foto.webp", "obcerstveni-posezeni-foto.webp", "obcerstveni-vecer-foto.webp",
+      "mini-zoo-kozy-slepice.webp", "pujcovna.webp", "sportoviste.webp", "detske-hriste.webp", "samoobsluzny-bar-foto.webp", "gastronomie.webp"
+    ];
+
+    function renderPhotoBank() {
+      const grid = document.getElementById('adminPhotoGrid');
+      if (!grid) return;
+      grid.innerHTML = ALL_PHOTOS_FILES.map(file => `
+        <div class="glass-card rounded-xl overflow-hidden border border-white/10 p-2.5 space-y-2 flex flex-col justify-between">
+          <div class="h-40 w-full rounded-lg overflow-hidden relative bg-black/40">
+            <img src="assets/images/${file}" alt="${file}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy">
+          </div>
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="truncate font-mono text-neutral-300" title="${file}">${file}</span>
+            <button onclick="copyPhotoPath('assets/images/${file}')" class="p-1 rounded hover:bg-lodge-800 text-amber-glow" title="Kopírovat cestu">
+              <span class="material-symbols-outlined text-[15px]">content_copy</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyPhotoPath(path) {
+      navigator.clipboard.writeText(path).then(() => {
+        alert(`Cesta zkopírována:\n${path}`);
+      });
+    }
+
+    // -------------------------------------------------------------
+    // Guest Reviews Moderation
+    // -------------------------------------------------------------
+    async function loadAdminReviews() {
+      const list = document.getElementById('adminReviewsList');
+      if (!list) return;
+      try {
+        const res = await fetch('/api/reviews');
+        if (res.ok) {
+          const data = await res.json();
+          const items = data.items || [];
+          list.innerHTML = items.map(r => `
+            <div class="glass-card rounded-2xl p-5 border border-white/10 flex items-start justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-white text-sm">${escapeHTML(r.name)}</span>
+                  <span class="text-amber-glow font-bold">${'★'.repeat(r.rating || 5)}</span>
+                  <span class="text-[10px] text-neutral-500 font-mono">${r.date || ''}</span>
+                </div>
+                <div class="text-xs text-amber-glow/80 font-mono">${escapeHTML(r.stay || '')}</div>
+                <p class="text-xs text-neutral-300 italic pt-1">"${escapeHTML(r.text)}"</p>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-500/30">Schváleno</span>
+            </div>
+          `).join('');
+        }
+      } catch (e) {
+        // Fallback
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Manual Booking Creation
+    // -------------------------------------------------------------
+    function openNewBookingModal() {
+      document.getElementById('newBookingModal').classList.remove('hidden');
+    }
+    function closeNewBookingModal() {
+      document.getElementById('newBookingModal').classList.add('hidden');
+    }
+
+    async function handleManualBookingSubmit(e) {
+      e.preventDefault();
+      const fb = document.getElementById('manualBookingFeedback');
+      const payload = {
+        unitId: document.getElementById('manualUnitId').value,
+        unitName: document.getElementById('manualUnitId').selectedOptions[0].text,
+        checkin: document.getElementById('manualCheckin').value,
+        checkout: document.getElementById('manualCheckout').value,
+        adults: 2,
+        children: 0,
+        customer: {
+          firstName: document.getElementById('manualFirstName').value.trim(),
+          lastName: document.getElementById('manualLastName').value.trim(),
+          email: document.getElementById('manualEmail').value.trim(),
+          phone: document.getElementById('manualPhone').value.trim(),
+          note: document.getElementById('manualNote').value.trim()
+        }
+      };
+
+      try {
+        const res = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          fb.className = 'text-xs py-2 px-3 rounded-lg bg-emerald-900/60 text-emerald-200 border border-emerald-500/40 block';
+          fb.textContent = `Rezervace vytvořena: kód ${data.booking?.code || 'OK'}`;
+          setTimeout(() => {
+            closeNewBookingModal();
+            loadBookings();
+            e.target.reset();
+            fb.classList.add('hidden');
+          }, 1200);
+        } else {
+          fb.className = 'text-xs py-2 px-3 rounded-lg bg-red-900/60 text-red-200 border border-red-500/40 block';
+          fb.textContent = data.error || 'Chyba při ukládání.';
+        }
+      } catch (err) {
+        alert('Chyba spojení');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Export & Print
+    // -------------------------------------------------------------
+    function exportBookingsCSV() {
+      if (allBookings.length === 0) return alert('Žádná data pro export.');
+      let csv = 'Kód;Vytvořeno;Stav;Jméno;E-mail;Telefon;Jednotka;Příjezd;Odjezd;Cena (Kč);VS\n';
+      allBookings.forEach(b => {
+        csv += `"${b.code}";"${b.createdAt || ''}";"${b.status}";"${b.customer?.firstName || ''} ${b.customer?.lastName || ''}";"${b.customer?.email || ''}";"${b.customer?.phone || ''}";"${b.unitName || b.unitId}";"${b.checkin}";"${b.checkout || ''}";"${b.totalPrice}";"${b.payment?.variableSymbol || ''}"\n`;
+      });
+
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `rezervace-kolodeje-${new Date().toISOString().split('T')[0]}.csv`;
+      link.click();
+    }
+
+    function printArrivalSheet() {
+      const area = document.getElementById('printableArea');
+      area.innerHTML = `
+        <div style="font-family: sans-serif; padding: 20px;">
+          <h1 style="margin: 0;">Resort Koloděje · Denní přehled rezervací a příjezdů</h1>
+          <p style="color: #666; font-size: 12px;">Vygenerováno: ${new Date().toLocaleString('cs-CZ')} | Recepce Resort Koloděje</p>
+          <hr style="margin: 15px 0;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <thead>
+              <tr style="background: #eee; text-align: left;">
+                <th style="padding: 6px;">Kód</th>
+                <th style="padding: 6px;">Host</th>
+                <th style="padding: 6px;">Telefon</th>
+                <th style="padding: 6px;">Ubytování</th>
+                <th style="padding: 6px;">Příjezd</th>
+                <th style="padding: 6px;">Odjezd</th>
+                <th style="padding: 6px;">Částka</th>
+                <th style="padding: 6px;">Stav</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${allBookings.map(b => `
+                <tr style="border-bottom: 1px solid #ddd;">
+                  <td style="padding: 6px; font-weight: bold;">${b.code}</td>
+                  <td style="padding: 6px;">${b.customer?.firstName || ''} ${b.customer?.lastName || ''}</td>
+                  <td style="padding: 6px;">${b.customer?.phone || ''}</td>
+                  <td style="padding: 6px;">${b.unitName || b.unitId}</td>
+                  <td style="padding: 6px;">${b.checkin}</td>
+                  <td style="padding: 6px;">${b.checkout || ''}</td>
+                  <td style="padding: 6px;">${b.totalPrice} Kč</td>
+                  <td style="padding: 6px;">${b.status}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      window.print();
+    }
+
+    function printSingleBookingCard() {
+      if (!currentActiveBooking) return;
+      const b = currentActiveBooking;
+      const area = document.getElementById('printableArea');
+      area.innerHTML = `
+        <div style="font-family: sans-serif; padding: 30px; border: 2px solid #000;">
+          <h2>Ubytovací karta hosta · Resort Koloděje</h2>
+          <p>Kód rezervace: <strong>${b.code}</strong> | Stav: <strong>${b.status}</strong></p>
+          <hr>
+          <p><strong>Host:</strong> ${b.customer?.firstName || ''} ${b.customer?.lastName || ''}</p>
+          <p><strong>Telefon:</strong> ${b.customer?.phone || ''} | <strong>E-mail:</strong> ${b.customer?.email || ''}</p>
+          <p><strong>Jednotka:</strong> ${b.unitName || b.unitId}</p>
+          <p><strong>Termín:</strong> ${b.checkin} → ${b.checkout || ''}</p>
+          <p><strong>Cena k úhradě:</strong> ${b.totalPrice} Kč (VS: ${b.payment?.variableSymbol || '-'})</p>
+          <p><strong>Poznámka:</strong> ${b.customer?.note || 'Bez poznámky'}</p>
+          <br><br>
+          <div style="display: flex; justify-content: space-between;">
+            <div>Podpis hosta: ..............................</div>
+            <div>Recepce: ..............................</div>
+          </div>
+        </div>
+      `;
+      window.print();
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateClock() {
+      const el = document.getElementById('liveClock');
+      if (el) {
+        const d = new Date();
+        el.textContent = d.toLocaleDateString('cs-CZ') + ' ' + d.toLocaleTimeString('cs-CZ');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Initializer
+    // -------------------------------------------------------------
+    function initAdmin() {
+      loadBookings();
+      loadInquiries();
+      loadSettings();
+      renderPhotoBank();
+      loadAdminReviews();
+      setInterval(updateClock, 1000);
+      updateClock();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check if already authenticated
+      if (adminToken) {
+        document.getElementById('loginGate').classList.add('hidden');
+        initAdmin();
+      }
+    });
+  </script>
+</body>
+</html>

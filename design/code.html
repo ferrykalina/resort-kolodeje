@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="cs"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resort Koloděje · U Lužnice | Riverside Modern Lodge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            lodge: {
+              950: "#0B0D11",
+              900: "#12151A",
+              850: "#171B22",
+              800: "#1F242D",
+              700: "#2C3440"
+            },
+            amber: {
+              glow: "#E5A96A",
+              copper: "#D97736",
+              dark: "#8F4416"
+            },
+            pine: {
+              deep: "#0F1A15",
+              accent: "#1A2E24"
+            }
+          },
+          fontFamily: {
+            serif: ["Playfair Display", "serif"],
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body { -webkit-font-smoothing: antialiased; }
+    .glass-card {
+      background: rgba(23, 27, 34, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 169, 106, 0.12);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(229, 169, 106, 0.38);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(217, 119, 54, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-lodge-900 font-sans text-neutral-100 antialiased selection:bg-amber-copper selection:text-white">
+<!-- LUXURY LODGE HEADER -->
+<header class="fixed top-0 inset-x-0 z-50 bg-lodge-950/85 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 shrink-0" href="#">
+<div class="bg-white/95 px-3 py-1.5 rounded-xl shadow-lg shadow-black/40 border border-white/20">
+<img alt="Resort Koloděje" class="h-9 sm:h-11 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1W4FWWwFSiRrvIZMNQ74HTunTRmRjhGS1giQ44TIB6J6uyOSzp7g7YfE8EIHTI2EmpeWHXfo4orDQOy9rsyUm0k0gsRE_jaFwwdKtb6NoLFp4EI4gOJopVbeHuk_EMVyRGdy4pquxPlB1WKtLSdsP0jFU1IYKJAyf-h43U4mEfCz5OqkTDlW_WVwytlvXTA4qxQz8tTH-SN8Yl-qevTAs4K-_CVMAmNK9AOXsjPMm6d0K0wTuzhxH_z-cs"/>
+</div>
+<div class="hidden xl:flex flex-col border-l border-white/10 pl-3">
+<span class="text-xs uppercase tracking-[0.25em] text-amber-glow font-semibold font-mono">Modern Lodge</span>
+<span class="text-[10px] text-neutral-400">Jižní Čechy · Lužnice</span>
+</div>
+</a>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center space-x-8 text-[13px] uppercase tracking-wider font-medium text-neutral-300">
+<a class="hover:text-amber-glow transition-colors py-1 flex items-center gap-1" href="#akce-a-eventy">Akce a eventy</a>
+<a class="hover:text-amber-glow transition-colors py-1 flex items-center gap-1" href="#aktuality">Aktuality</a>
+<a class="hover:text-amber-glow transition-colors py-1 flex items-center gap-1" href="#bowling">Bowling</a>
+<a class="hover:text-amber-glow transition-colors py-1 flex items-center gap-1" href="#chatky">Chatky u řeky</a>
+<a class="hover:text-amber-glow transition-colors py-1 flex items-center gap-1" href="#hotel">Hotel</a>
+</nav>
+<!-- Action & Phone Contact -->
+<div class="flex items-center gap-3 sm:gap-5">
+<a class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-neutral-300 hover:text-amber-glow px-4 py-2.5 rounded-full border border-white/10 hover:border-amber-glow/40 transition-all bg-lodge-850/60" href="tel:+420724289129">
+<span class="material-symbols-outlined text-[16px] text-amber-glow">call</span>
+<span class="tracking-wide">+420 724 289 129</span>
+</a>
+<a class="inline-flex items-center justify-center px-6 py-2.5 bg-gradient-to-r from-amber-copper to-amber-glow hover:brightness-110 text-lodge-950 font-bold rounded-full text-xs sm:text-sm tracking-wide shadow-lg shadow-amber-copper/20 hover:shadow-amber-copper/40 transition-all duration-300" href="#rezervace">
+        Rezervovat
+      </a>
+<button aria-label="Přepínání nabídky" class="md:hidden p-2 text-neutral-300 hover:text-amber-glow focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[28px]">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- HERO SECTION: Dramatic Riverside Modern Lodge -->
+<section class="relative min-h-screen flex items-center justify-center pt-28 pb-20 overflow-hidden">
+<!-- Hero Background Image with deep atmospheric gradient -->
+<div class="absolute inset-0 z-0">
+<img alt="Resort Koloděje - Terasa se západem slunce" class="w-full h-full object-cover object-center scale-105 transform brightness-[0.75] contrast-[1.1]" src="https://lh3.googleusercontent.com/aida/AEtjO1U0cpKk6w2mpAQbE3sCS9_y_dlxVBPx7RRd7oIH4foQg4kDs3XYuMT9i7QYW0CCIHECL-NYcWg0dRXGqOTnT6zbnqZXZWF_uHwVVB2VOT5KzG7gIbjlzADOeAgogPnG4Yv6XSUmjpDWQdK7xYD5qCDOtkceEIpgC38lZVWkiABs1_PNR2oJ-ZzJ-2EDle8mKlllIFv86VQKmINDE0krFDzUgIXpmhkcMBOu-AifRaM3flnvmKOSFDHymA"/>
+<!-- Multi-layered dark architectural vignette -->
+<div class="absolute inset-0 bg-gradient-to-t from-lodge-900 via-lodge-900/75 to-lodge-950/80"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-lodge-950/90 via-transparent to-lodge-950/90"></div>
+<div class="absolute inset-0 bg-radial-at-t from-amber-copper/10 via-transparent to-black/60"></div>
+</div>
+<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white flex flex-col items-center">
+<!-- Lodge Pill Badge -->
+<div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-lodge-900/80 border border-amber-glow/30 backdrop-blur-md mb-8 shadow-2xl">
+<span class="w-2 h-2 rounded-full bg-amber-glow animate-pulse"></span>
+<span class="text-[11px] sm:text-xs tracking-[0.25em] font-semibold uppercase text-amber-glow">Resort Koloděje · U Lužnice</span>
+</div>
+<!-- Authentic Headline -->
+<h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight leading-[1.08] mb-8 text-white">
+      Místo, kde se<br/>
+<span class="italic font-light text-transparent bg-clip-text bg-gradient-to-r from-amber-glow via-[#F8D2AC] to-amber-copper drop-shadow-sm">zastaví čas</span>
+</h1>
+<!-- Authentic Subtitle -->
+<p class="font-sans text-base sm:text-lg md:text-xl text-neutral-300 max-w-2xl font-normal leading-relaxed mb-12 drop-shadow">
+      Příroda, pohoda, zážitky a lidé, na kterých záleží. Objevte resort u řeky Lužnice v srdci jižních Čech.
+    </p>
+<!-- CTAs with Copper & Glass Contrast -->
+<div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 w-full sm:w-auto">
+<a class="w-full sm:w-auto px-9 py-4 bg-gradient-to-r from-amber-copper to-amber-glow text-lodge-950 font-bold rounded-full text-sm tracking-wide shadow-xl shadow-amber-copper/25 hover:brightness-110 transition-all inline-flex items-center justify-center gap-3 group" href="#rezervace">
+<span>Rezervovat</span>
+<span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1 font-semibold">arrow_forward</span>
+</a>
+<a class="w-full sm:w-auto px-9 py-4 bg-lodge-850/80 hover:bg-lodge-800 text-neutral-100 border border-white/15 hover:border-amber-glow/40 rounded-full text-sm font-semibold tracking-wide backdrop-blur-md transition-all inline-flex items-center justify-center gap-3 group" href="#ubytovani">
+<span>Objevit resort</span>
+<span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1 text-amber-glow">south</span>
+</a>
+</div>
+<!-- Key Attributes Grid Bar -->
+<div class="mt-16 sm:mt-20 w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 p-3 rounded-2xl bg-lodge-950/70 border border-white/5 backdrop-blur-md text-left">
+<div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+<div class="flex items-center gap-2 text-amber-glow mb-1">
+<span class="material-symbols-outlined text-lg">water</span>
+<span class="text-xs uppercase tracking-wider font-semibold text-neutral-400">Poloha</span>
+</div>
+<p class="text-sm font-bold text-white">Přímo u Lužnice</p>
+</div>
+<div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+<div class="flex items-center gap-2 text-amber-glow mb-1">
+<span class="material-symbols-outlined text-lg">hotel</span>
+<span class="text-xs uppercase tracking-wider font-semibold text-neutral-400">Pokoje</span>
+</div>
+<p class="text-sm font-bold text-white">Hotel &amp; 5 Chatek</p>
+</div>
+<div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+<div class="flex items-center gap-2 text-amber-glow mb-1">
+<span class="material-symbols-outlined text-lg">pool</span>
+<span class="text-xs uppercase tracking-wider font-semibold text-neutral-400">Relax</span>
+</div>
+<p class="text-sm font-bold text-white">Wellness &amp; Bazén</p>
+</div>
+<div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+<div class="flex items-center gap-2 text-amber-glow mb-1">
+<span class="material-symbols-outlined text-lg">sports_tennis</span>
+<span class="text-xs uppercase tracking-wider font-semibold text-neutral-400">Aktivita</span>
+</div>
+<p class="text-sm font-bold text-white">Kurt &amp; Bowling</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 inset-x-0 flex justify-center">
+<a aria-label="Přeskočit na obsah" class="flex flex-col items-center text-neutral-400 hover:text-amber-glow transition-colors" href="#ubytovani">
+<span class="text-[10px] uppercase tracking-[0.2em] mb-1">Objevovat</span>
+<span class="material-symbols-outlined text-sm animate-bounce">keyboard_arrow_down</span>
+</a>
+</div>
+</section>
+<!-- SECTION: UBYTOVÁNÍ (Dva způsoby, jedno výjimečné místo) -->
+<!-- Balanced Pure White & Warm Contrast Section for Architectural Pop -->
+<section class="py-24 lg:py-32 bg-white text-lodge-950 relative overflow-hidden" id="ubytovani">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 text-amber-copper font-bold text-xs uppercase tracking-[0.2em] mb-3">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-copper"></span>
+          Vyberte si svůj pobyt
+        </div>
+<h2 class="font-serif text-3xl sm:text-5xl font-normal text-lodge-950 tracking-tight leading-tight">
+          Dva způsoby, jedno výjimečné místo
+        </h2>
+</div>
+<p class="text-neutral-600 max-w-md text-sm sm:text-base leading-relaxed">
+        Luxusní útočiště u řeky Lužnice. Ať už hledáte moderní hotelové zázemí, nebo nerušené soukromí v designových chatkách.
+      </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+<!-- Card A: Hotel -->
+<article class="group bg-neutral-50 rounded-3xl overflow-hidden border border-neutral-200 hover:border-amber-copper/40 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between" id="hotel">
+<div>
+<div class="relative h-80 sm:h-96 w-full overflow-hidden bg-neutral-200">
+<img alt="Hotel Resort Koloděje - Interiér sálu a zázemí" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95" src="https://lh3.googleusercontent.com/aida/AEtjO1VA33E3ofLgiNSd5d_JeX8RjpWPw2LHdaO7m4zXdOgWfk5ezWnmYmBf8AmI4s8jrbOZ2dhc719m4unz6NFeD9q9ODiBvbxOJ3HYl-SkZyZclRh5YkJrIvlKUIHi0H5Tyxsh1Ld61mUjD7dxT9f9mT0ofViVH_Tv8c8-xckFDKkOL45SSYGdVQxRY1qF6XoIVKkPV99lJ-DbC9GiS2YHAU8_lqgZ4p1PFK0obH26mRH8RtFb1Y-eMgKa7yk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-lodge-950/80 via-transparent to-black/20"></div>
+<div class="absolute top-5 left-5">
+<span class="px-4 py-1.5 rounded-full bg-lodge-950/90 backdrop-blur-md text-amber-glow text-xs font-semibold tracking-wide border border-amber-glow/30 shadow-md">
+                Postupně otevíráme
+              </span>
+</div>
+<!-- Quick Features Pills -->
+<div class="absolute bottom-5 left-5 right-5 flex flex-wrap gap-2 text-xs">
+<span class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white border border-white/10 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-amber-glow">meeting_room</span> Nové pokoje
+              </span>
+<span class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white border border-white/10 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-amber-glow">spa</span> Wellness &amp; Bazén
+              </span>
+<span class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white border border-white/10 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-amber-glow">sports_score</span> Bowling
+              </span>
+</div>
+</div>
+<div class="p-8 lg:p-10 pb-4">
+<span class="text-xs font-bold text-amber-copper uppercase tracking-wider block mb-2">Postupně otevíráme</span>
+<h3 class="font-serif text-3xl sm:text-4xl text-lodge-950 font-normal mb-4">Hotel</h3>
+<p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+              Nová část resortu nabídne pokoje, wellness, bowling a společenský sál. Ubytování v hotelu právě připravujeme.
+            </p>
+</div>
+</div>
+<div class="p-8 lg:p-10 pt-4 flex items-center justify-between border-t border-neutral-200/60 mt-4">
+<div class="text-xs text-neutral-500 font-medium">
+            Rezervace pro nadcházející sezónu
+          </div>
+<a class="inline-flex items-center gap-2 text-lodge-950 font-bold text-sm hover:text-amber-copper transition-colors group/link" href="#hotel-detail">
+<span>Zjistit více</span>
+<span class="material-symbols-outlined text-lg transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card B: Domky u řeky -->
+<article class="group bg-neutral-50 rounded-3xl overflow-hidden border border-neutral-200 hover:border-amber-copper/40 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between" id="chatky">
+<div>
+<div class="relative h-80 sm:h-96 w-full overflow-hidden bg-neutral-200">
+<img alt="Domky u řeky Lužnice" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95" src="https://lh3.googleusercontent.com/aida/AEtjO1U0cpKk6w2mpAQbE3sCS9_y_dlxVBPx7RRd7oIH4foQg4kDs3XYuMT9i7QYW0CCIHECL-NYcWg0dRXGqOTnT6zbnqZXZWF_uHwVVB2VOT5KzG7gIbjlzADOeAgogPnG4Yv6XSUmjpDWQdK7xYD5qCDOtkceEIpgC38lZVWkiABs1_PNR2oJ-ZzJ-2EDle8mKlllIFv86VQKmINDE0krFDzUgIXpmhkcMBOu-AifRaM3flnvmKOSFDHymA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-lodge-950/80 via-transparent to-black/20"></div>
+<div class="absolute top-5 left-5">
+<span class="px-4 py-1.5 rounded-full bg-amber-copper text-white text-xs font-semibold tracking-wide shadow-md">
+                Útulně a blízko přírodě
+              </span>
+</div>
+<!-- Quick Features Pills -->
+<div class="absolute bottom-5 left-5 right-5 flex flex-wrap gap-2 text-xs">
+<span class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white border border-white/10 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-amber-glow">group</span> Kapacita až 7 osob
+              </span>
+<span class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white border border-white/10 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-amber-glow">deck</span> Říční terasa
+              </span>
+<span class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white border border-white/10 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-amber-glow">cottage</span> 5 soukromých domků
+              </span>
+</div>
+</div>
+<div class="p-8 lg:p-10 pb-4">
+<span class="text-xs font-bold text-amber-copper uppercase tracking-wider block mb-2">Útulně a blízko přírodě</span>
+<h3 class="font-serif text-3xl sm:text-4xl text-lodge-950 font-normal mb-4">Domky u řeky</h3>
+<p class="text-neutral-600 text-sm sm:text-base leading-relaxed">
+              Pět barevných domků až pro sedm osob. Soukromí, klid a prostor přímo u Lužnice.
+            </p>
+</div>
+</div>
+<div class="p-8 lg:p-10 pt-4 flex items-center justify-between border-t border-neutral-200/60 mt-4">
+<div class="text-xs text-neutral-500 font-medium">
+            K dispozici k přímé rezervaci
+          </div>
+<a class="inline-flex items-center gap-2 bg-lodge-950 text-white px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm hover:bg-amber-copper transition-all group/link shadow-md" href="#rezervace-domky">
+<span>Rezervovat pobyt</span>
+<span class="material-symbols-outlined text-base transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- SECTION: SLUŽBY A ZÁŽITKY (To nejlepší pod jednou střechou) -->
+<!-- Dark Elegance & Gold Accents Experience Boxes -->
+<section class="bg-lodge-950 py-24 lg:py-32 relative border-y border-white/5" id="sluzby">
+<!-- Soft warm ambient glow in background -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-amber-copper/10 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lodge-900 border border-amber-glow/20 text-amber-glow text-xs uppercase tracking-widest font-semibold mb-4">
+        Relax, zábava, setkání
+      </div>
+<h2 class="font-serif text-3xl sm:text-5xl text-white font-normal tracking-tight">
+        To nejlepší pod jednou střechou
+      </h2>
+<p class="text-neutral-400 text-sm sm:text-base mt-4">
+        Dokonalé zázemí pro celoroční odpočinek i nezapomenutelné oslavy a setkání.
+      </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1: Wellness -->
+<article class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 group">
+<div>
+<div class="h-64 sm:h-72 w-full overflow-hidden relative">
+<img alt="Vyhřívaný bazén a wellness" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90" src="https://lh3.googleusercontent.com/aida/AEtjO1WyshJDP4Kw6yWTl-NsZWJpTmBpDZGXMEtNNjPn2Mj6eoNai4wR1EjSFa6_jrM6T8qOZug9-eSZQD9gw2Gt53ga3uq-pUOL3HNdIMqKDFPUfp1H-j1zsBXK6AnMTEel-yvTZ1b43qHtXu05_WwoERgwxcKzC1jvDZr-ausn_DIaUakMeS74RFwUwnONdHVSSurrLhtSR52HhtDR9GY6gub_gp9hQjRI8qYIU3lSKaXKTh0DIcK3W-FU-A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-lodge-900 via-transparent to-black/30"></div>
+<div class="absolute top-4 right-4 bg-lodge-950/80 backdrop-blur-md text-amber-glow text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-glow/30 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">hot_tub</span>
+              Vyhřívaný bazén
+            </div>
+</div>
+<div class="p-7 sm:p-8">
+<span class="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-glow block mb-2">Relaxace &amp; Odpočinek</span>
+<h3 class="font-serif text-2xl sm:text-3xl text-white font-medium mb-3">Wellness</h3>
+<p class="text-neutral-300 text-sm leading-relaxed">
+              Čas na odpočinek, klid a obnovení energie.
+            </p>
+</div>
+</div>
+<div class="p-7 sm:p-8 pt-0">
+<a class="w-full inline-flex items-center justify-between px-5 py-3 rounded-xl bg-lodge-800 hover:bg-amber-copper/20 border border-white/10 hover:border-amber-glow/40 text-amber-glow font-semibold text-sm transition-all group/btn" href="#wellness-rezervace">
+<span>Rezervovat wellness</span>
+<span class="material-symbols-outlined text-lg transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 2: Bowling -->
+<article class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 group" id="bowling">
+<div>
+<div class="h-64 sm:h-72 w-full overflow-hidden relative">
+<img alt="Bowlingové dráhy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90" src="https://lh3.googleusercontent.com/aida/AEtjO1X6TF-DxHLwLVtB7kYkpRB-O7lk8YA7Emkc-NfYZcLIfeik6ESYrvr9DcRwThzi3ISpAzVP20uYmn2vdlnFgKA8DCXLUFITURK_5bQZ_Uw-8VRZ4ZG9rjmQk-DeO8X3YUFFfQHjxPxoJCV-aUN2Ce0saVHyOPE7Avh_LEFfoD14BBPWo5C0qXIHJMSat0-Ho809rd6QC5GRxMUv049sy3pFKl06MG1UUSMB3z4IxGnAzWx9hbYmCaiuUw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-lodge-900 via-transparent to-black/30"></div>
+<div class="absolute top-4 right-4 bg-lodge-950/80 backdrop-blur-md text-amber-glow text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-glow/30 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">sports_score</span>
+              2 moderní dráhy
+            </div>
+</div>
+<div class="p-7 sm:p-8">
+<span class="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-glow block mb-2">Zábava &amp; Teambuilding</span>
+<h3 class="font-serif text-2xl sm:text-3xl text-white font-medium mb-3">Bowling</h3>
+<p class="text-neutral-300 text-sm leading-relaxed">
+              Zábava pro rodiny, přátele i firemní večery.
+            </p>
+</div>
+</div>
+<div class="p-7 sm:p-8 pt-0">
+<a class="w-full inline-flex items-center justify-between px-5 py-3 rounded-xl bg-lodge-800 hover:bg-amber-copper/20 border border-white/10 hover:border-amber-glow/40 text-amber-glow font-semibold text-sm transition-all group/btn" href="#bowling-rezervace">
+<span>Rezervovat dráhu</span>
+<span class="material-symbols-outlined text-lg transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 3: Společenský sál -->
+<article class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 group" id="akce-a-eventy">
+<div>
+<div class="h-64 sm:h-72 w-full overflow-hidden relative">
+<img alt="Společenský sál" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-90" src="https://lh3.googleusercontent.com/aida/AEtjO1VA33E3ofLgiNSd5d_JeX8RjpWPw2LHdaO7m4zXdOgWfk5ezWnmYmBf8AmI4s8jrbOZ2dhc719m4unz6NFeD9q9ODiBvbxOJ3HYl-SkZyZclRh5YkJrIvlKUIHi0H5Tyxsh1Ld61mUjD7dxT9f9mT0ofViVH_Tv8c8-xckFDKkOL45SSYGdVQxRY1qF6XoIVKkPV99lJ-DbC9GiS2YHAU8_lqgZ4p1PFK0obH26mRH8RtFb1Y-eMgKa7yk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-lodge-900 via-transparent to-black/30"></div>
+<div class="absolute top-4 right-4 bg-lodge-950/80 backdrop-blur-md text-amber-glow text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-glow/30 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">celebration</span>
+              Až 120 hostů
+            </div>
+</div>
+<div class="p-7 sm:p-8">
+<span class="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-glow block mb-2">Svatby &amp; Oslavy</span>
+<h3 class="font-serif text-2xl sm:text-3xl text-white font-medium mb-3">Společenský sál</h3>
+<p class="text-neutral-300 text-sm leading-relaxed">
+              Svatby, oslavy, firemní akce a důležitá setkání.
+            </p>
+</div>
+</div>
+<div class="p-7 sm:p-8 pt-0">
+<a class="w-full inline-flex items-center justify-between px-5 py-3 rounded-xl bg-lodge-800 hover:bg-amber-copper/20 border border-white/10 hover:border-amber-glow/40 text-amber-glow font-semibold text-sm transition-all group/btn" href="#poptat-termin">
+<span>Poptat termín</span>
+<span class="material-symbols-outlined text-lg transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- SECTION: ZÁZEMÍ RESORTU (Půjčovna, hřiště, samoobslužný bar) -->
+<section class="py-24 lg:py-32 bg-lodge-900 relative">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+<div>
+<span class="text-xs font-bold text-amber-glow tracking-[0.2em] uppercase block mb-2">Areál &amp; Vybavení</span>
+<h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-normal tracking-tight">
+          Zázemí pro aktivní i klidný odpočinek
+        </h2>
+</div>
+<p class="text-neutral-400 text-sm max-w-sm">
+        Venkovní aktivity, řeka Lužnice na dosah ruky a neomezené možnosti pro celou rodinu.
+      </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Půjčovna lodiček -->
+<div class="bg-lodge-850 rounded-2xl overflow-hidden border border-white/10 hover:border-amber-glow/40 transition-all duration-300 p-4 flex flex-col justify-between group shadow-lg">
+<div>
+<div class="h-48 w-full rounded-xl overflow-hidden mb-4 relative bg-black/40">
+<img alt="Půjčovna lodiček na Lužnici" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-95" src="https://lh3.googleusercontent.com/aida/AEtjO1UtQqghcZrRVDS2V4SRa8ThplquB55nEZagxJi-QGs-M_1CihiUIJXM4TX715X37Z950b84kos2eecv0MnGiScdHYe-uPSKv_hf095JDD_I1Y9JsEI60o9IGbOVhNRPjrvg1pAJYtz6PvNTZq3n-3jrCtLN_nuilhw-64MDcuEk093Iju1a1a9XNmOrccYrD4U0uYZWIzZjBPkJms3QWDEvHgniz0RARubsh7brA0FLcV1eKQw18SKqk1U"/>
+<div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-lodge-950/80 backdrop-blur-md text-[11px] font-semibold text-amber-glow border border-amber-glow/20">
+              Říční přístav
+            </div>
+</div>
+<h4 class="font-serif text-lg font-semibold text-white mb-2">Půjčovna lodiček na Lužnici</h4>
+<p class="text-xs text-neutral-300 leading-relaxed">Projížďky po klidné hladině řeky přímo z areálu resortu.</p>
+</div>
+</div>
+<!-- Multifunkční sportoviště -->
+<div class="bg-lodge-850 rounded-2xl overflow-hidden border border-white/10 hover:border-amber-glow/40 transition-all duration-300 p-4 flex flex-col justify-between group shadow-lg">
+<div>
+<div class="h-48 w-full rounded-xl overflow-hidden mb-4 relative bg-black/40">
+<img alt="Multifunkční sportoviště" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-95" src="https://lh3.googleusercontent.com/aida/AEtjO1UkiMqD_pw_sDjX8l_8JpLvo5hkHKkN3Wl5ODav3TAATYao-IpLIYFBxXFg9GVF7W7Bq1VZIAympSzjHulirPa4Qu8_dtUHhNXdc5XEN9LT7mNCWjdN28it0riqdh-a8gHEBxX3cEZrqw_tbL7Dgv2jxx0KJGs4vV26Lr00AtF2gHlOd0SVnfFjzEaR_HuFNv-4m_6FcOlohhOo3llVuG3_vdEv7JaLj_Smc1l3f6jrEzY2HSynyrFtN3o"/>
+<div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-lodge-950/80 backdrop-blur-md text-[11px] font-semibold text-amber-glow border border-amber-glow/20">
+              Oplocený kurt
+            </div>
+</div>
+<h4 class="font-serif text-lg font-semibold text-white mb-2">Multifunkční sportoviště</h4>
+<p class="text-xs text-neutral-300 leading-relaxed">Oplocený kurt pro tenis, nohejbal i míčové hry pro hosty.</p>
+</div>
+</div>
+<!-- Dětské hřiště -->
+<div class="bg-lodge-850 rounded-2xl overflow-hidden border border-white/10 hover:border-amber-glow/40 transition-all duration-300 p-4 flex flex-col justify-between group shadow-lg">
+<div>
+<div class="h-48 w-full rounded-xl overflow-hidden mb-4 relative bg-black/40">
+<img alt="Dětské hřiště" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-95" src="https://lh3.googleusercontent.com/aida/AEtjO1VCaaM4YqzorV83-ThdLaVxaiqOyRpzsDA8NxWSQ5x_gArMCAUo8AIVjG0HXQjnXLxn6xwa7qPKf5GUMOKGSvPTR4uGRCoR2llE3-9CYydhBf1gCgD1S6I1e7W__trS0gWdi5ZgwB2UPdkZmWDUDcuC0FoX2ux3FbbQ5jYrrUeKG_6DYr1EgeYVDpyQsfwPjMT4AL6ITFqHVNUrqMZW50sFr8kXrIqgcDfgMT9mtDw5tq2lsaFDo-rli9A"/>
+<div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-lodge-950/80 backdrop-blur-md text-[11px] font-semibold text-amber-glow border border-amber-glow/20">
+              Pro rodiny s dětmi
+            </div>
+</div>
+<h4 class="font-serif text-lg font-semibold text-white mb-2">Dětské hřiště</h4>
+<p class="text-xs text-neutral-300 leading-relaxed">Bezpečný prostor plný prolézaček a her pro nejmenší návštěvníky.</p>
+</div>
+</div>
+<!-- Samoobslužný bar -->
+<div class="bg-lodge-850 rounded-2xl overflow-hidden border border-white/10 hover:border-amber-glow/40 transition-all duration-300 p-4 flex flex-col justify-between group shadow-lg">
+<div>
+<div class="h-48 w-full rounded-xl overflow-hidden mb-4 relative bg-black/40">
+<img alt="Samoobslužný bar s posezením" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-95" src="https://lh3.googleusercontent.com/aida/AEtjO1WHdU5wVhr40Dpr9JqyeJETpiTibQoXpT5BZx-gb1KQjeK3aRxj_uDfXqGNsB2D7sOnI72ll3yrng873BCeeCP4wiFX9gkUxPpM7-v2Dg9JkwYhXGs4paBiJcQS2XIWL59RFJzXB8wATrKcaPFwur04l4qqhCC5RfypA3jnF0Ax1FIlH1DvaJEbqBdpqyyl5wkA4ezlQbpB9AYLypoS1cYA5ohO6FGIhRojsKPUSrm9m8BG8iPUiHPLq5M"/>
+<div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-lodge-950/80 backdrop-blur-md text-[11px] font-semibold text-amber-glow border border-amber-glow/20">
+              Kdykoliv po ruce
+            </div>
+</div>
+<h4 class="font-serif text-lg font-semibold text-white mb-2">Samoobslužný bar</h4>
+<p class="text-xs text-neutral-300 leading-relaxed">Příjemné venkovní posezení s rychlým samoobslužným občerstvením.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CALL TO ACTION BANNER -->
+<section class="relative py-20 bg-lodge-950 border-t border-white/10 overflow-hidden">
+<div class="absolute inset-0 opacity-20">
+<img alt="Pozadí lodge" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1U0cpKk6w2mpAQbE3sCS9_y_dlxVBPx7RRd7oIH4foQg4kDs3XYuMT9i7QYW0CCIHECL-NYcWg0dRXGqOTnT6zbnqZXZWF_uHwVVB2VOT5KzG7gIbjlzADOeAgogPnG4Yv6XSUmjpDWQdK7xYD5qCDOtkceEIpgC38lZVWkiABs1_PNR2oJ-ZzJ-2EDle8mKlllIFv86VQKmINDE0krFDzUgIXpmhkcMBOu-AifRaM3flnvmKOSFDHymA"/>
+</div>
+<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+<h3 class="font-serif text-3xl sm:text-4xl font-normal text-white mb-4">
+      Zažijte atmosféru moderního lodge přímo u vody
+    </h3>
+<p class="text-neutral-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
+      Ať už plánujete víkendový únik, rodinnou dovolenou nebo firemní setkání, jsme tu pro vás.
+    </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<a class="px-8 py-3.5 bg-gradient-to-r from-amber-copper to-amber-glow text-lodge-950 font-bold rounded-full text-sm shadow-xl hover:brightness-110 transition-all inline-flex items-center justify-center gap-2" href="tel:+420724289129">
+<span class="material-symbols-outlined text-base">call</span>
+        Zavolat +420 724 289 129
+      </a>
+<a class="px-8 py-3.5 bg-lodge-850 hover:bg-lodge-800 text-white border border-white/20 rounded-full text-sm font-semibold transition-all inline-flex items-center justify-center" href="#kontakty">
+        Poptat pobyt online
+      </a>
+</div>
+</div>
+</section>
+<!-- LUXURY FOOTER (1:1 Texty & Odkazy) -->
+<footer class="bg-lodge-950 text-neutral-300 pt-16 pb-12 border-t border-white/10" id="rezervace">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+<!-- Logo & Note -->
+<div class="md:col-span-5 flex flex-col gap-5">
+<div class="bg-white/95 px-3 py-2 rounded-xl w-fit shadow-md">
+<img alt="Resort Koloděje" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1W4FWWwFSiRrvIZMNQ74HTunTRmRjhGS1giQ44TIB6J6uyOSzp7g7YfE8EIHTI2EmpeWHXfo4orDQOy9rsyUm0k0gsRE_jaFwwdKtb6NoLFp4EI4gOJopVbeHuk_EMVyRGdy4pquxPlB1WKtLSdsP0jFU1IYKJAyf-h43U4mEfCz5OqkTDlW_WVwytlvXTA4qxQz8tTH-SN8Yl-qevTAs4K-_CVMAmNK9AOXsjPMm6d0K0wTuzhxH_z-cs"/>
+</div>
+<p class="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-sm">
+          První pracovní verze. Texty, odkazy a fotografie budeme společně doplňovat.
+        </p>
+<div class="flex items-center gap-2 text-xs text-amber-glow font-mono">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Resort Koloděje · U Lužnice
+        </div>
+</div>
+<!-- Navigation Links -->
+<div class="md:col-span-4 flex flex-col gap-3">
+<span class="text-xs font-semibold text-amber-glow uppercase tracking-widest mb-1">Navigace</span>
+<ul class="space-y-2.5 text-sm text-neutral-300">
+<li><a class="hover:text-amber-glow transition-colors" href="#akce-a-eventy">Akce a eventy</a></li>
+<li><a class="hover:text-amber-glow transition-colors" href="#aktuality">Aktuality</a></li>
+<li><a class="hover:text-amber-glow transition-colors" href="#bowling">Bowling</a></li>
+<li><a class="hover:text-amber-glow transition-colors" href="#chatky">Chatky u řeky</a></li>
+<li><a class="hover:text-amber-glow transition-colors" href="#hotel">Hotel</a></li>
+</ul>
+</div>
+<!-- Direct Contact -->
+<div class="md:col-span-3 flex flex-col gap-3" id="kontakty">
+<span class="text-xs font-semibold text-amber-glow uppercase tracking-widest mb-1">Kontakt &amp; Rezervace</span>
+<p class="text-sm text-neutral-200">Resort Koloděje · U Lužnice</p>
+<a class="text-sm font-semibold text-white hover:text-amber-glow transition-colors flex items-center gap-2.5 mt-1" href="tel:+420724289129">
+<span class="material-symbols-outlined text-[19px] text-amber-copper">call</span>
+          +420 724 289 129
+        </a>
+<div class="text-xs text-neutral-400 mt-2">
+          Koloděje nad Lužnicí, Jihočeský kraj
+        </div>
+</div>
+</div>
+<!-- Bottom footer copyright -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
+<p>(C) 2026 Resort Koloděje - Šablona pro WordPress od <a class="underline hover:text-amber-glow transition-colors" href="https://www.kadencewp.com/" rel="noopener noreferrer" target="_blank">Kadence WP</a></p>
+<p>Všechna práva vyhrazena.</p>
+</div>
+</div>
+</footer>
+</body></html>

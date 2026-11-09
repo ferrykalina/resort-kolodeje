@@ -1,0 +1,19 @@
+{
+  "name": "resort-kolodeje",
+  "version": "1.0.0",
+  "description": "Oficiální web Resort Koloděje nad Lužnicí",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_resort_kolodeje.js"
+  },
+  "keywords": [
+    "resort",
+    "kolodeje",
+    "luznice",
+    "wellness",
+    "hotel"
+  ],
+  "author": "Resort Koloděje",
+  "license": "ISC"
+}

@@ -1,0 +1,196 @@
+[
+  {
+    "code": "RK-2026-8001",
+    "createdAt": "2026-10-16T09:44:08.111Z",
+    "status": "Potvrzeno",
+    "paymentMethod": "qr_transfer",
+    "unitId": "chatka-zluta",
+    "unitName": "Žlutá chata u řeky",
+    "category": "chatky",
+    "checkin": "2026-11-05",
+    "checkout": "2026-11-08",
+    "timeSlot": null,
+    "durationText": "3 noci",
+    "adults": 2,
+    "children": 0,
+    "addons": {},
+    "promoCode": null,
+    "discount": 0,
+    "cityTax": 210,
+    "totalPrice": 8760,
+    "payment": {
+      "iban": "CZ6508000000001920001453",
+      "bankName": "Česká spořitelna, a.s.",
+      "variableSymbol": "268001",
+      "spayd": "SPD*1.0*ACC:CZ6508000000001920001453*AM:8760.00*CC:CZK*MSG:Rezervace RK20268001 Resort Kolodeje*X-VS:268001",
+      "isPaid": false
+    },
+    "customer": {
+      "firstName": "Karel",
+      "lastName": "Horák",
+      "email": "karel.horak@seznam.cz",
+      "phone": "+420 777 999 888",
+      "note": "Test z API"
+    }
+  },
+  {
+    "code": "RK-2026-7841",
+    "createdAt": "2026-10-15T10:15:00.000Z",
+    "status": "Zaplaceno",
+    "paymentMethod": "card",
+    "unitId": "chatka-modra",
+    "unitName": "Modrá chata u řeky",
+    "category": "chatky",
+    "checkin": "2026-10-18",
+    "checkout": "2026-10-22",
+    "timeSlot": null,
+    "durationText": "4 noci",
+    "adults": 2,
+    "children": 1,
+    "addons": {
+      "breakfast": true,
+      "boat": true,
+      "wellness": false,
+      "wood": true,
+      "pet": false,
+      "bowling": false
+    },
+    "totalPrice": 17370,
+    "cityTax": 280,
+    "customer": {
+      "firstName": "Jan",
+      "lastName": "Novák",
+      "email": "jan.novak@email.cz",
+      "phone": "+420 777 123 456",
+      "note": "Dobrý den, přijedeme v neděli v podvečer. Těšíme se!"
+    }
+  },
+  {
+    "code": "RK-2026-8293",
+    "createdAt": "2026-10-14T18:20:00.000Z",
+    "status": "Potvrzeno",
+    "paymentMethod": "qr_transfer",
+    "unitId": "chatka-zelena",
+    "unitName": "Zelená chata u řeky",
+    "category": "chatky",
+    "checkin": "2026-10-25",
+    "checkout": "2026-10-28",
+    "timeSlot": null,
+    "durationText": "3 noci",
+    "adults": 2,
+    "children": 0,
+    "addons": {
+      "breakfast": false,
+      "boat": false,
+      "wellness": true,
+      "wood": true,
+      "pet": true,
+      "bowling": false
+    },
+    "totalPrice": 10260,
+    "cityTax": 210,
+    "customer": {
+      "firstName": "Martin",
+      "lastName": "Dvořák",
+      "email": "martin.dvorak@med.cz",
+      "phone": "+420 603 987 654",
+      "note": "Cestujeme se psem (zlatý retrívr), prosíme o chatu v klidové části."
+    }
+  },
+  {
+    "code": "RK-2026-9140",
+    "createdAt": "2026-10-16T08:05:00.000Z",
+    "status": "Zaplaceno",
+    "paymentMethod": "card",
+    "unitId": "wellness-private",
+    "unitName": "Privátní wellness balíček (2 hodiny)",
+    "category": "wellness",
+    "checkin": "2026-10-30",
+    "checkout": null,
+    "timeSlot": "18:00 - 20:00",
+    "durationText": "1 termín",
+    "adults": 4,
+    "children": 0,
+    "addons": {
+      "breakfast": false,
+      "boat": false,
+      "wellness": false,
+      "wood": false,
+      "pet": false,
+      "bowling": false
+    },
+    "totalPrice": 1490,
+    "cityTax": 0,
+    "customer": {
+      "firstName": "Eva",
+      "lastName": "Černá",
+      "email": "eva.cerna@seznam.cz",
+      "phone": "+420 732 441 552",
+      "note": "Oslava narozenin s přáteli ve vířivce a saunách."
+    }
+  },
+  {
+    "code": "RK-2026-6412",
+    "createdAt": "2026-10-16T09:00:00.000Z",
+    "status": "Ubytován (Check-in)",
+    "paymentMethod": "cash",
+    "unitId": "bowling-lane1",
+    "unitName": "Bowling – Dráha 1 (s barem)",
+    "category": "bowling",
+    "checkin": "2026-11-14",
+    "checkout": null,
+    "timeSlot": "19:00 - 21:00",
+    "durationText": "1 termín",
+    "adults": 6,
+    "children": 0,
+    "addons": {
+      "breakfast": false,
+      "boat": false,
+      "wellness": false,
+      "wood": false,
+      "pet": false,
+      "bowling": false
+    },
+    "totalPrice": 900,
+    "cityTax": 0,
+    "customer": {
+      "firstName": "Pavel",
+      "lastName": "Kučera",
+      "email": "pavel.kucera@techsoft.cz",
+      "phone": "+420 608 112 233",
+      "note": "Firemní přátelský turnaj, prosíme o rezervaci stolu u baru."
+    }
+  },
+  {
+    "code": "RK-2026-5389",
+    "createdAt": "2026-10-13T12:00:00.000Z",
+    "status": "Zaplaceno",
+    "paymentMethod": "card",
+    "unitId": "hotel-deluxe",
+    "unitName": "Hotelový pokoj Deluxe Lužnice",
+    "category": "hotel",
+    "checkin": "2027-05-15",
+    "checkout": "2027-05-18",
+    "timeSlot": null,
+    "durationText": "3 noci",
+    "adults": 2,
+    "children": 0,
+    "addons": {
+      "breakfast": false,
+      "boat": false,
+      "wellness": false,
+      "wood": false,
+      "pet": false,
+      "bowling": false
+    },
+    "totalPrice": 6060,
+    "cityTax": 210,
+    "customer": {
+      "firstName": "Tomáš",
+      "lastName": "Procházka",
+      "email": "tomas.p@gmail.com",
+      "phone": "+420 775 554 433",
+      "note": "Předrezervace pokoje na jaro 2027 s výhledem na Lužnici."
+    }
+  }
+]

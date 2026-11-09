@@ -1,0 +1,25 @@
+{
+  "resortName": "Resort Koloděje · U Lužnice",
+  "tagline": "Místo, kde se zastaví čas",
+  "phone": "+420 724 289 129",
+  "email": "ubytovani@kolodejenadluznici.cz",
+  "contactPerson": "Radek Šíma",
+  "address": "Koloděje nad Lužnicí, 375 01 Týn nad Vltavou",
+  "gps": "49.2562 N, 14.4231 E",
+  "announcement": {
+    "enabled": true,
+    "badge": "Harmonogram 2026/2027",
+    "text": "Domky u řeky jsou v plném provozu. Wellness, saunový svět a bowling otevíráme v listopadu 2026! Hotel a restauraci začátkem roku 2027."
+  },
+  "previo": {
+    "hotelId": "784920",
+    "embedMode": "modal",
+    "url": "https://booking.previo.app/?hotel_id=784920",
+    "active": true
+  },
+  "cottagePricePerNight": 2850,
+  "hotelPricePerNight": 1950,
+  "wellnessPrivatePrice": 1490,
+  "bowlingHourlyPrice": 450,
+  "updatedAt": "2026-11-09T08:04:40.769Z"
+}

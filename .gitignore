@@ -1,0 +1,4 @@
+node_modules/
+.vercel/
+*.log
+npm_cache_clean/
