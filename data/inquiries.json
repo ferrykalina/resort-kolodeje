@@ -1,5 +1,77 @@
 [
   {
+    "id": "INQ-2026-636",
+    "createdAt": "2026-11-18T13:31:23.026Z",
+    "type": "svatba",
+    "name": "Agent Test Svatba",
+    "email": "test@agent.cz",
+    "phone": "+420 777 123 456",
+    "guestCount": 50,
+    "preferredDate": null,
+    "note": "Automatický test poptávky",
+    "status": "Nová poptávka"
+  },
+  {
+    "id": "INQ-2026-983",
+    "createdAt": "2026-11-18T13:28:48.691Z",
+    "type": "svatba",
+    "name": "Agent Test Svatba",
+    "email": "test@agent.cz",
+    "phone": "+420 777 123 456",
+    "guestCount": 50,
+    "preferredDate": null,
+    "note": "Automatický test poptávky",
+    "status": "Nová poptávka"
+  },
+  {
+    "id": "INQ-2026-149",
+    "createdAt": "2026-11-18T13:14:42.341Z",
+    "type": "svatba",
+    "name": "Agent Test Svatba",
+    "email": "test@agent.cz",
+    "phone": "+420 777 123 456",
+    "guestCount": 50,
+    "preferredDate": null,
+    "note": "Automatický test poptávky",
+    "status": "Nová poptávka"
+  },
+  {
+    "id": "INQ-2026-570",
+    "createdAt": "2026-11-16T07:54:52.520Z",
+    "type": "svatba",
+    "name": "Agent Test Svatba",
+    "email": "test@agent.cz",
+    "phone": "+420 777 123 456",
+    "guestCount": 50,
+    "preferredDate": null,
+    "note": "Automatický test poptávky",
+    "status": "Nová poptávka"
+  },
+  {
+    "id": "INQ-2026-745",
+    "createdAt": "2026-11-16T07:54:30.535Z",
+    "type": "svatba",
+    "name": "Agent Test Svatba",
+    "email": "test@agent.cz",
+    "phone": "+420 777 123 456",
+    "guestCount": 50,
+    "preferredDate": null,
+    "note": "Automatický test poptávky",
+    "status": "Nová poptávka"
+  },
+  {
+    "id": "INQ-2026-208",
+    "createdAt": "2026-11-16T07:40:43.310Z",
+    "type": "svatba",
+    "name": "Agent Test Svatba",
+    "email": "test@agent.cz",
+    "phone": "+420 777 123 456",
+    "guestCount": 50,
+    "preferredDate": null,
+    "note": "Automatický test poptávky",
+    "status": "Nová poptávka"
+  },
+  {
     "id": "INQ-2026-229",
     "createdAt": "2026-11-09T08:04:40.782Z",
     "type": "svatba",

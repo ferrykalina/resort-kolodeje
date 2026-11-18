@@ -278,6 +278,15 @@ async function runAllTests() {
     assert(indexHtml.includes('REVIEWS_I18N = {'), 'index.html obsahuje lokalizované recenze REVIEWS_I18N pro všechny jazyky');
     assert(indexHtml.includes('setLanguage'), 'index.html obsahuje spouštěcí funkci přepínání setLanguage()');
 
+    console.log('\n--- Skupina 8: Integrace e-chalupy.cz a rezervace na poptávku ---');
+    assert(indexHtml.includes('https://www.e-chalupy.cz/jizni-cechy/resort-kolodje-domky-kolodeje-nad-luznici-pronajem-9670.php'), 'index.html obsahuje ověřený odkaz na e-chalupy.cz (Objekt č. 9670)');
+    assert(indexHtml.includes('handleModalInquirySubmit'), 'index.html obsahuje odesílací logiku poptávkového formuláře handleModalInquirySubmit()');
+    assert(indexHtml.includes('modalInqName') && indexHtml.includes('modalInqPhone') && indexHtml.includes('modalInqEmail'), 'Modální okno obsahuje pole pro jméno, telefon a e-mail pro poptávku pobytu');
+    assert(indexHtml.includes('nav_echalupy') && indexHtml.includes('cottage_btn_echalupy'), 'Navigace i sekce domků obsahují tlačítka s odkazem na ceník a kalendář e-chalupy');
+    const settingsObj = JSON.parse(fs.readFileSync('data/settings.json', 'utf8'));
+    assert(settingsObj.bookingMode === 'inquiry', 'data/settings.json má nastaven bookingMode na "inquiry"');
+    assert(settingsObj.echalupy && settingsObj.echalupy.id === '9670' && settingsObj.echalupy.active === true, 'data/settings.json obsahuje aktivní profil e-chalupy č. 9670');
+
   } catch (err) {
     console.error('Chyba při běhu síťových testů:', err);
     failedTests++;

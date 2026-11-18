@@ -11,6 +11,13 @@
     "badge": "Harmonogram 2026/2027",
     "text": "Domky u řeky jsou v plném provozu. Wellness, saunový svět a bowling otevíráme v listopadu 2026! Hotel a restauraci začátkem roku 2027."
   },
+  "bookingMode": "inquiry",
+  "echalupy": {
+    "url": "https://www.e-chalupy.cz/jizni-cechy/resort-kolodje-domky-kolodeje-nad-luznici-pronajem-9670.php",
+    "id": "9670",
+    "name": "Resort Koloděje – domky (e-chalupy.cz #9670)",
+    "active": true
+  },
   "previo": {
     "hotelId": "784920",
     "embedMode": "modal",
@@ -21,5 +28,5 @@
   "hotelPricePerNight": 1950,
   "wellnessPrivatePrice": 1490,
   "bowlingHourlyPrice": 450,
-  "updatedAt": "2026-11-09T08:04:40.769Z"
+  "updatedAt": "2026-11-18T13:31:23.020Z"
 }
