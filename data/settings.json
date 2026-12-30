@@ -9,7 +9,7 @@
   "announcement": {
     "enabled": true,
     "badge": "Harmonogram 2026/2027",
-    "text": "Domky u řeky jsou v plném provozu. Wellness, saunový svět a bowling otevíráme v listopadu 2026! Hotel a restauraci začátkem roku 2027."
+    "text": "Domky u řeky jsou v provozu. Hotel a restauraci plánujeme otevřít začátkem roku 2027."
   },
   "bookingMode": "inquiry",
   "echalupy": {
@@ -25,6 +25,7 @@
     "active": true
   },
   "cottagePricePerNight": 2850,
+  "cityTaxPerAdultNight": 35,
   "hotelPricePerNight": 1950,
   "wellnessPrivatePrice": 1490,
   "bowlingHourlyPrice": 450,

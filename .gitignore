@@ -2,3 +2,5 @@ node_modules/
 .vercel/
 *.log
 npm_cache_clean/
+.env
+data/*.tmp

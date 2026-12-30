@@ -53,7 +53,7 @@
     @media print {
       body * { visibility: hidden; }
       #printableArea, #printableArea * { visibility: visible; }
-      #printableArea { position: absolute; left: 0; top: 0; width: 100%; color: #000 !important; background: #fff !important; }
+      #printableArea { display: block !important; position: absolute; left: 0; top: 0; width: 100%; color: #000 !important; background: #fff !important; }
       .no-print { display: none !important; }
     }
   </style>
@@ -61,7 +61,7 @@
 <body class="bg-lodge-900 text-neutral-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-copper selection:text-white">
 
   <!-- ============================================================= -->
-  <!-- 1. PIN SECURITY LOGIN GATE MODAL -->
+  <!-- 1. LOGIN GATE -->
   <!-- ============================================================= -->
   <div id="loginGate" class="fixed inset-0 z-50 bg-lodge-950 flex items-center justify-center p-4">
     <div class="glass-card max-w-sm w-full p-8 rounded-3xl border border-amber-glow/30 shadow-2xl text-center space-y-6">
@@ -71,14 +71,14 @@
           <img src="assets/images/brand-logo.png" alt="Resort Koloděje" class="h-10 w-auto object-contain">
         </div>
         <h1 class="font-serif text-2xl font-bold text-white pt-2">Správa resortu & Recepce</h1>
-        <p class="text-xs text-neutral-400">Zadejte bezpečnostní PIN pro přístup k rezervacím, poptávkám a nastavení Previo.</p>
+        <p class="text-xs text-neutral-400">Zadejte heslo správce pro přístup k rezervacím, poptávkám a nastavení.</p>
       </div>
 
-      <form onsubmit="handlePinLogin(event)" class="space-y-4">
+      <form onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <input type="password" id="adminPinInput" maxlength="10" placeholder="PIN (výchozí: 2026)" required autofocus
-            class="w-full text-center text-2xl tracking-[0.3em] font-mono py-3.5 bg-lodge-900 border border-white/10 rounded-2xl text-amber-glow focus:outline-none focus:border-amber-glow transition">
-          <div id="loginError" class="text-xs text-red-400 mt-2 hidden font-medium">Neplatný bezpečnostní PIN. Zkuste 2026.</div>
+          <input type="password" id="adminPasswordInput" autocomplete="current-password" aria-label="Heslo správce" placeholder="Heslo" required autofocus
+            class="w-full text-center text-lg py-3.5 bg-lodge-900 border border-white/10 rounded-2xl text-amber-glow focus:outline-none focus:border-amber-glow transition">
+          <div id="loginError" class="text-xs text-red-400 mt-2 hidden font-medium" role="alert"></div>
         </div>
 
         <button type="submit" id="loginBtn" class="w-full py-3.5 bg-gradient-to-r from-amber-copper to-amber-glow hover:brightness-110 text-lodge-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-lg transition">
@@ -86,9 +86,6 @@
         </button>
       </form>
 
-      <div class="pt-4 border-t border-white/10 text-[11px] text-neutral-500">
-        <span>Výchozí bezpečnostní PIN: </span><code class="bg-lodge-800 text-amber-glow px-1.5 py-0.5 rounded font-mono font-bold">2026</code>
-      </div>
     </div>
   </div>
 
@@ -121,7 +118,7 @@
 
         <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 text-xs bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 rounded-full font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>REST API & Previo Ready</span>
+          <span>Přihlášen správce</span>
         </span>
       </div>
 
@@ -183,15 +180,15 @@
     <!-- KPI STATS SUMMARY CARDS -->
     <section class="grid grid-cols-2 md:grid-cols-5 gap-4">
       <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between">
-        <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Celkové tržby</span>
+        <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Hodnota rezervací</span>
         <div class="text-xl sm:text-2xl font-bold font-mono text-amber-glow mt-2" id="kpiRevenue">0 Kč</div>
-        <span class="text-[10px] text-neutral-500 mt-1">Garantované platby</span>
+        <span class="text-[10px] text-neutral-500 mt-1">Potvrzené a zaplacené</span>
       </div>
 
       <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between">
         <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Aktivní rezervace</span>
         <div class="text-xl sm:text-2xl font-bold font-mono text-white mt-2" id="kpiActiveBookings">0</div>
-        <span class="text-[10px] text-emerald-400 mt-1">Potvrzeno & Zaplaceno</span>
+        <span class="text-[10px] text-amber-glow mt-1">Čeká na potvrzení: <span id="kpiPending">0</span></span>
       </div>
 
       <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between">
@@ -202,15 +199,15 @@
 
       <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between">
         <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Obsazenost chatek</span>
-        <div class="text-xl sm:text-2xl font-bold font-mono text-white mt-2" id="kpiOccupancy">75 %</div>
-        <span class="text-[10px] text-neutral-500 mt-1">5 barevných domků</span>
+        <div class="text-xl sm:text-2xl font-bold font-mono text-white mt-2" id="kpiOccupancy">–</div>
+        <span class="text-[10px] text-neutral-500 mt-1">5 domků, příštích 30 dní</span>
       </div>
 
       <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between col-span-2 md:col-span-1">
         <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Previo Stav</span>
-        <div class="text-xs font-bold text-emerald-400 mt-2 flex items-center gap-1.5" id="kpiPrevioStatus">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Aktivní modul</span>
+        <div class="text-xs font-bold text-neutral-400 mt-2 flex items-center gap-1.5" id="kpiPrevioStatus">
+          <span class="w-2 h-2 rounded-full bg-neutral-500"></span>
+          <span>Web ho nepoužívá</span>
         </div>
         <span class="text-[10px] text-neutral-400 mt-1">ID: <span id="kpiPrevioId">784920</span></span>
       </div>
@@ -227,13 +224,14 @@
         <!-- Search -->
         <div class="relative flex-1">
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-[18px]">search</span>
-          <input type="text" id="bookingSearchInput" oninput="filterBookings()" placeholder="Hledat podle jména, e-mailu nebo kódu RK-2026..."
+          <input type="text" id="bookingSearchInput" oninput="filterBookings()" placeholder="Hledat podle jména, e-mailu nebo kódu RK-..."
             class="w-full bg-lodge-900 border border-white/10 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-amber-glow transition">
         </div>
 
         <!-- Filter buttons -->
         <div class="flex flex-wrap items-center gap-1.5 bg-lodge-900 p-1.5 rounded-xl border border-white/10 text-xs">
           <button onclick="setBookingStatusFilter('all')" class="status-filter-btn px-3 py-1.5 rounded-lg font-bold bg-amber-copper text-white transition" data-status="all">Vše</button>
+          <button onclick="setBookingStatusFilter('Čeká na potvrzení')" class="status-filter-btn px-3 py-1.5 rounded-lg text-neutral-400 hover:text-white transition" data-status="Čeká na potvrzení">Čeká na potvrzení</button>
           <button onclick="setBookingStatusFilter('Potvrzeno')" class="status-filter-btn px-3 py-1.5 rounded-lg text-neutral-400 hover:text-white transition" data-status="Potvrzeno">Potvrzeno</button>
           <button onclick="setBookingStatusFilter('Zaplaceno')" class="status-filter-btn px-3 py-1.5 rounded-lg text-neutral-400 hover:text-white transition" data-status="Zaplaceno">Zaplaceno</button>
           <button onclick="setBookingStatusFilter('Stornováno')" class="status-filter-btn px-3 py-1.5 rounded-lg text-neutral-400 hover:text-white transition" data-status="Stornováno">Stornováno</button>
@@ -283,8 +281,8 @@
     <div id="tab-inquiries" class="tab-content hidden space-y-6">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="font-serif text-2xl text-white font-bold">Poptávky svateb a firemních akcí</h2>
-          <p class="text-xs text-neutral-400 mt-1">Požadavky odeslané z veřejného webu na pronájem sálu, teambuildingy a skupinové akce.</p>
+          <h2 class="font-serif text-2xl text-white font-bold">Poptávky z webu</h2>
+          <p class="text-xs text-neutral-400 mt-1">Dotazy na wellness, bowling, sál, svatby, firemní akce, hotel a půjčovnu.</p>
         </div>
         <button onclick="loadInquiries()" class="px-3.5 py-2 bg-lodge-850 hover:bg-lodge-800 text-amber-glow rounded-xl text-xs font-semibold border border-white/10 flex items-center gap-1.5 transition">
           <span class="material-symbols-outlined text-[16px]">refresh</span>
@@ -314,7 +312,7 @@
                 <span class="text-sm font-bold text-white">Aktivní režim: Rezervace na poptávku & e-chalupy.cz</span>
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">V PROVOZU</span>
               </div>
-              <p class="text-xs text-neutral-300 mt-1">Ceník a kalendář odkazují na e-chalupy.cz (Objekt č. 9670). Rezervace z webu přicházejí do záložky "Poptávky akcí & pobytů". Přímé Previo je dočasně pozastaveno do dokončení školení.</p>
+              <p class="text-xs text-neutral-300 mt-1">Ceník a kalendář odkazují na e-chalupy.cz (Objekt č. 9670). Rezervace chatek z webu přicházejí do záložky „Rezervace“ a čekají na vaše potvrzení, ostatní dotazy do záložky „Poptávky akcí“. Previo se na webu zatím nepoužívá, nastavení níže se jen uloží.</p>
             </div>
           </div>
           <a href="https://www.e-chalupy.cz/jizni-cechy/resort-kolodje-domky-kolodeje-nad-luznici-pronajem-9670.php" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shrink-0 whitespace-nowrap">
@@ -423,6 +421,20 @@
             </div>
           </div>
 
+          <div class="p-4 rounded-2xl bg-lodge-900 border border-white/5 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-glow">Ceny chatek</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="cfgCottagePrice" class="block text-[11px] text-neutral-400 mb-1">Cena chatky za noc (Kč)</label>
+                <input type="number" id="cfgCottagePrice" min="1" step="1" required class="w-full bg-lodge-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+              </div>
+              <div>
+                <label for="cfgCityTax" class="block text-[11px] text-neutral-400 mb-1">Pobytový poplatek (Kč / dospělý / noc)</label>
+                <input type="number" id="cfgCityTax" min="0" step="1" required class="w-full bg-lodge-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+              </div>
+            </div>
+          </div>
+
           <div id="contentFeedback" class="hidden text-xs py-3 px-4 rounded-xl font-medium"></div>
 
           <button type="submit" class="px-6 py-3 bg-gradient-to-r from-amber-copper to-amber-glow text-lodge-950 font-bold rounded-xl text-xs uppercase tracking-wider hover:brightness-110 transition shadow-lg flex items-center gap-2">
@@ -512,18 +524,18 @@
             <span id="modalTotalPrice" class="font-bold font-mono text-white text-sm"></span>
           </div>
           <div class="flex justify-between">
-            <span class="text-neutral-400">Platební metoda:</span>
-            <span id="modalPaymentMethod" class="font-mono text-neutral-300"></span>
+            <span class="text-neutral-400">Z toho pobytový poplatek:</span>
+            <span id="modalCityTax" class="font-mono text-neutral-300"></span>
           </div>
           <div class="flex justify-between">
-            <span class="text-neutral-400">Variabilní symbol:</span>
-            <span id="modalVs" class="font-mono text-amber-glow font-bold"></span>
+            <span class="text-neutral-400">Osoby / domácí mazlíček:</span>
+            <span id="modalGuests" class="font-mono text-neutral-300"></span>
           </div>
         </div>
 
         <div id="modalGuestNoteBox" class="p-3 rounded-xl bg-lodge-900 border border-white/5 text-neutral-300">
           <span class="text-neutral-500 block uppercase font-bold text-[10px] mb-1">Poznámka od hosta:</span>
-          <span id="modalGuestNote"></span>
+          <span id="modalGuestNote" class="whitespace-pre-line"></span>
         </div>
 
         <!-- Status Change Actions -->
@@ -534,6 +546,8 @@
             <button onclick="updateActiveBookingStatus('Potvrzeno')" class="px-3 py-1.5 rounded-lg bg-blue-900/60 hover:bg-blue-800 text-blue-200 border border-blue-500/40 font-bold transition">Označit jako potvrzeno</button>
             <button onclick="updateActiveBookingStatus('Stornováno')" class="px-3 py-1.5 rounded-lg bg-red-900/60 hover:bg-red-800 text-red-200 border border-red-500/40 font-bold transition">Stornovat rezervaci</button>
           </div>
+          <p id="modalStatusError" class="hidden text-red-300" role="alert"></p>
+          <p class="text-neutral-500">Hostovi se žádná zpráva neposílá, dejte mu prosím vědět telefonem nebo e-mailem.</p>
         </div>
       </div>
 
@@ -588,8 +602,6 @@
             <option value="chatka-zluta">Žlutá chata u řeky (až 7 osob)</option>
             <option value="chatka-oranzova">Oranžová chata u řeky (až 7 osob)</option>
             <option value="chatka-ruzova">Růžová chata u řeky (až 7 osob)</option>
-            <option value="wellness-private">Privátní wellness (2 hodiny)</option>
-            <option value="bowling-draha-1">Bowlingová dráha 1</option>
           </select>
         </div>
 
@@ -601,6 +613,17 @@
           <div>
             <label class="block text-neutral-400 mb-1">Odjezd (Check-out)</label>
             <input type="date" id="manualCheckout" required class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-neutral-400 mb-1">Dospělí</label>
+            <input type="number" id="manualAdults" min="1" max="7" value="2" required class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
+          </div>
+          <div>
+            <label class="block text-neutral-400 mb-1">Děti</label>
+            <input type="number" id="manualChildren" min="0" max="6" value="0" required class="w-full bg-lodge-900 border border-white/10 rounded-xl px-3 py-2 text-white">
           </div>
         </div>
 
@@ -630,7 +653,7 @@
   <!-- ============================================================= -->
   <script>
     // In-memory state
-    let adminToken = sessionStorage.getItem('kolodeje_admin_token') || 'admin-token-kolodeje-2026';
+    let adminToken = sessionStorage.getItem('kolodeje_admin_token') || '';
     let allBookings = [];
     let allInquiries = [];
     let currentActiveBooking = null;
@@ -639,42 +662,56 @@
     // -------------------------------------------------------------
     // Auth & Gate
     // -------------------------------------------------------------
-    async function handlePinLogin(e) {
-      e.preventDefault();
-      const pin = document.getElementById('adminPinInput').value.trim();
-      const errEl = document.getElementById('loginError');
+    // Každý požadavek správy jde tudy; vypršelé přihlášení vrátí přihlašovací obrazovku.
+    async function adminFetch(url, options = {}) {
+      const headers = { 'Authorization': `Bearer ${adminToken}` };
+      if (options.body) headers['Content-Type'] = 'application/json';
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) showLogin('Přihlášení vypršelo, přihlaste se prosím znovu.');
+      return res;
+    }
 
+    function errorText(data, fallback) {
+      const details = Object.values(data.fields || {});
+      return details.length ? details.join(' ') : (data.error || fallback);
+    }
+
+    function showLogin(message = '') {
+      adminToken = '';
+      sessionStorage.removeItem('kolodeje_admin_token');
+      const errEl = document.getElementById('loginError');
+      errEl.textContent = message;
+      errEl.classList.toggle('hidden', !message);
+      document.getElementById('loginGate').classList.remove('hidden');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPasswordInput');
       try {
         const res = await fetch('/api/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ pin })
+          body: JSON.stringify({ password: input.value })
         });
         const data = await res.json();
-        if (res.ok && data.ok) {
-          adminToken = data.token;
-          sessionStorage.setItem('kolodeje_admin_token', adminToken);
-          document.getElementById('loginGate').classList.add('hidden');
-          initAdmin();
-        } else {
-          errEl.classList.remove('hidden');
-        }
+        if (!res.ok) return showLogin(data.error || 'Přihlášení se nezdařilo.');
+        adminToken = data.token;
+        sessionStorage.setItem('kolodeje_admin_token', adminToken);
+        input.value = '';
+        initAdmin();
       } catch (err) {
-        // Fallback demo PIN check
-        if (pin === '2026' || pin === '1234') {
-          adminToken = 'admin-token-kolodeje-2026';
-          sessionStorage.setItem('kolodeje_admin_token', adminToken);
-          document.getElementById('loginGate').classList.add('hidden');
-          initAdmin();
-        } else {
-          errEl.classList.remove('hidden');
-        }
+        showLogin('Server neodpovídá. Zkuste to prosím za chvíli.');
       }
     }
 
     function handleLogout() {
+      if (adminToken) {
+        fetch('/api/auth/logout', { method: 'POST', headers: { 'Authorization': `Bearer ${adminToken}` } }).catch(() => {});
+      }
+      // Načtená osobní data nesmí po odhlášení zůstat ve stránce.
       sessionStorage.removeItem('kolodeje_admin_token');
-      document.getElementById('loginGate').classList.remove('hidden');
+      location.reload();
     }
 
     // -------------------------------------------------------------
@@ -708,9 +745,7 @@
     // -------------------------------------------------------------
     async function loadBookings() {
       try {
-        const res = await fetch('/api/bookings', {
-          headers: { 'Authorization': `Bearer ${adminToken}` }
-        });
+        const res = await adminFetch('/api/bookings');
         if (res.ok) {
           const data = await res.json();
           allBookings = data.items || [];
@@ -744,6 +779,7 @@
 
       tbody.innerHTML = filtered.map(b => {
         const statusColors = {
+          'Čeká na potvrzení': 'bg-amber-950/80 text-amber-300 border-amber-500/40',
           'Zaplaceno': 'bg-emerald-950/80 text-emerald-400 border-emerald-500/30',
           'Potvrzeno': 'bg-blue-950/80 text-blue-400 border-blue-500/30',
           'Stornováno': 'bg-red-950/80 text-red-400 border-red-500/30'
@@ -754,7 +790,7 @@
           <tr class="hover:bg-white/[0.02] transition">
             <td class="p-4 font-mono">
               <span class="font-bold text-white block">${escapeHTML(b.code)}</span>
-              <span class="text-[10px] text-neutral-500">${b.createdAt ? b.createdAt.split('T')[0] : ''}</span>
+              <span class="text-[10px] text-neutral-500">${escapeHTML((b.createdAt || '').split('T')[0])}</span>
             </td>
             <td class="p-4">
               <span class="font-bold text-white block">${escapeHTML(b.customer?.firstName || '')} ${escapeHTML(b.customer?.lastName || '')}</span>
@@ -763,21 +799,24 @@
             </td>
             <td class="p-4">
               <span class="font-semibold text-amber-glow block">${escapeHTML(b.unitName || b.unitId)}</span>
-              <span class="text-[11px] text-neutral-400">${b.checkin} → ${b.checkout || '1 termín'}</span>
+              <span class="text-[11px] text-neutral-400">${escapeHTML(b.checkin)} → ${escapeHTML(b.checkout)}</span>
             </td>
             <td class="p-4 font-mono text-neutral-300">
-              ${b.adults || 2} dosp. ${b.children ? `+ ${b.children} dětí` : ''}
+              ${Number(b.adults) || 0} dosp. ${b.children ? `+ ${Number(b.children)} dětí` : ''}
             </td>
             <td class="p-4 font-mono font-bold text-white">
-              ${(b.totalPrice || 0).toLocaleString('cs-CZ')} Kč
+              ${(Number(b.totalPrice) || 0).toLocaleString('cs-CZ')} Kč
             </td>
             <td class="p-4">
               <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${badgeClass}">
                 ${escapeHTML(b.status || 'Nová')}
               </span>
             </td>
-            <td class="p-4 text-right">
-              <button onclick="openBookingDetailModal('${b.code}')" class="px-3 py-1.5 bg-lodge-800 hover:bg-lodge-700 text-amber-glow rounded-lg text-xs font-semibold border border-white/10 transition">
+            <td class="p-4 text-right whitespace-nowrap">
+              ${b.status === 'Čeká na potvrzení' ? `
+              <button data-code="${escapeHTML(b.code)}" onclick="setBookingStatus(this.dataset.code, 'Potvrzeno')" class="px-3 py-1.5 bg-blue-900/60 hover:bg-blue-800 text-blue-200 rounded-lg text-xs font-semibold border border-blue-500/40 transition">Potvrdit</button>
+              <button data-code="${escapeHTML(b.code)}" onclick="setBookingStatus(this.dataset.code, 'Stornováno')" class="px-3 py-1.5 bg-red-900/60 hover:bg-red-800 text-red-200 rounded-lg text-xs font-semibold border border-red-500/40 transition">Stornovat</button>` : ''}
+              <button data-code="${escapeHTML(b.code)}" onclick="openBookingDetailModal(this.dataset.code)" class="px-3 py-1.5 bg-lodge-800 hover:bg-lodge-700 text-amber-glow rounded-lg text-xs font-semibold border border-white/10 transition">
                 Detail
               </button>
             </td>
@@ -803,17 +842,21 @@
     }
 
     function updateKPIs() {
-      let revenue = 0;
-      let active = 0;
-      allBookings.forEach(b => {
-        if (b.status !== 'Stornováno') {
-          revenue += (b.totalPrice || 0);
-          active++;
-        }
-      });
+      const active = allBookings.filter(b => b.status !== 'Stornováno');
+      const pending = active.filter(b => b.status === 'Čeká na potvrzení');
+      const revenue = active.filter(b => !pending.includes(b)).reduce((sum, b) => sum + (Number(b.totalPrice) || 0), 0);
+
+      // Obsazené noci pěti chatek v příštích 30 dnech
+      const day = 86400000;
+      const now = new Date();
+      const from = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const nights = active.reduce((sum, b) =>
+        sum + Math.max(0, Math.min(Date.parse(b.checkout), from + 30 * day) - Math.max(Date.parse(b.checkin), from)) / day, 0);
 
       document.getElementById('kpiRevenue').textContent = `${revenue.toLocaleString('cs-CZ')} Kč`;
-      document.getElementById('kpiActiveBookings').textContent = active;
+      document.getElementById('kpiActiveBookings').textContent = active.length;
+      document.getElementById('kpiPending').textContent = pending.length;
+      document.getElementById('kpiOccupancy').textContent = `${Math.round(nights / 150 * 100)} %`;
       document.getElementById('tabCountBookings').textContent = allBookings.length;
     }
 
@@ -828,15 +871,16 @@
       document.getElementById('modalBookingCode').textContent = b.code;
       const stEl = document.getElementById('modalBookingStatus');
       stEl.textContent = b.status;
-      stEl.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-block mt-1 ${b.status === 'Zaplaceno' ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/30' : (b.status === 'Potvrzeno' ? 'bg-blue-950 text-blue-400 border border-blue-500/30' : 'bg-red-950 text-red-400 border border-red-500/30')}`;
+      stEl.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-block mt-1 ${b.status === 'Zaplaceno' ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/30' : (b.status === 'Čeká na potvrzení' ? 'bg-amber-950 text-amber-300 border border-amber-500/40' : b.status === 'Potvrzeno' ? 'bg-blue-950 text-blue-400 border border-blue-500/30' : 'bg-red-950 text-red-400 border border-red-500/30')}`;
 
       document.getElementById('modalGuestName').textContent = `${b.customer?.firstName || ''} ${b.customer?.lastName || ''}`;
       document.getElementById('modalGuestContact').textContent = `${b.customer?.email || ''} · ${b.customer?.phone || ''}`;
       document.getElementById('modalUnitName').textContent = b.unitName || b.unitId;
-      document.getElementById('modalDates').textContent = `${b.checkin} → ${b.checkout || ''} (${b.durationText || ''})`;
+      document.getElementById('modalDates').textContent = `${b.checkin} → ${b.checkout} (počet nocí: ${b.nights})`;
       document.getElementById('modalTotalPrice').textContent = `${(b.totalPrice || 0).toLocaleString('cs-CZ')} Kč`;
-      document.getElementById('modalPaymentMethod').textContent = b.paymentMethod === 'card' ? 'Online karta' : 'Bankovní převod / QR kód';
-      document.getElementById('modalVs').textContent = b.payment?.variableSymbol || '-';
+      document.getElementById('modalCityTax').textContent = `${(b.cityTax || 0).toLocaleString('cs-CZ')} Kč`;
+      document.getElementById('modalGuests').textContent = `${b.adults} dosp., ${b.children} dětí / ${b.addons?.pet ? 'ano' : 'ne'}`;
+      document.getElementById('modalStatusError').classList.add('hidden');
 
       const noteBox = document.getElementById('modalGuestNoteBox');
       const noteEl = document.getElementById('modalGuestNote');
@@ -854,25 +898,34 @@
       document.getElementById('bookingDetailModal').classList.add('hidden');
     }
 
+    // Vrátí null při úspěchu, jinak text chyby.
+    async function saveBookingStatus(code, status) {
+      try {
+        const res = await adminFetch(`/api/bookings/${encodeURIComponent(code)}`, {
+          method: 'PUT',
+          body: JSON.stringify({ status })
+        });
+        if (!res.ok) return errorText(await res.json(), 'Stav se nepodařilo změnit.');
+        await loadBookings();
+        return null;
+      } catch (e) {
+        return 'Server neodpovídá, stav se nezměnil.';
+      }
+    }
+
+    async function setBookingStatus(code, status) {
+      if (status === 'Stornováno' && !confirm(`Opravdu stornovat rezervaci ${code}?`)) return;
+      const error = await saveBookingStatus(code, status);
+      if (error) alert(error);
+    }
+
     async function updateActiveBookingStatus(newStatus) {
       if (!currentActiveBooking) return;
-      try {
-        const res = await fetch(`/api/bookings/${currentActiveBooking.code}`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${adminToken}`
-          },
-          body: JSON.stringify({ status: newStatus })
-        });
-        if (res.ok) {
-          currentActiveBooking.status = newStatus;
-          loadBookings();
-          closeBookingDetailModal();
-        }
-      } catch (e) {
-        alert('Chyba při aktualizaci stavu');
-      }
+      const error = await saveBookingStatus(currentActiveBooking.code, newStatus);
+      if (!error) return closeBookingDetailModal();
+      const errEl = document.getElementById('modalStatusError');
+      errEl.textContent = error;
+      errEl.classList.remove('hidden');
     }
 
     // -------------------------------------------------------------
@@ -880,9 +933,7 @@
     // -------------------------------------------------------------
     async function loadInquiries() {
       try {
-        const res = await fetch('/api/inquiries', {
-          headers: { 'Authorization': `Bearer ${adminToken}` }
-        });
+        const res = await adminFetch('/api/inquiries');
         if (res.ok) {
           const data = await res.json();
           allInquiries = data.items || [];
@@ -894,6 +945,11 @@
         console.warn('Could not load inquiries:', e);
       }
     }
+
+    const INQUIRY_LABELS = {
+      wellness: 'Wellness', bowling: 'Bowling', sal: 'Sál', svatba: 'Svatba',
+      firma: 'Firemní akce', hotel: 'Hotel', pujcovna: 'Půjčovna', jine: 'Jiné'
+    };
 
     function renderInquiries() {
       const container = document.getElementById('inquiriesContainer');
@@ -908,17 +964,17 @@
         <div class="glass-card rounded-2xl p-5 border border-white/10 flex flex-col justify-between space-y-4 shadow-lg">
           <div>
             <div class="flex items-center justify-between text-xs mb-2">
-              <span class="px-2 py-0.5 rounded font-mono text-[10px] bg-amber-copper/20 text-amber-glow border border-amber-glow/30 uppercase font-bold">${escapeHTML(inq.type || 'akce')}</span>
-              <span class="text-neutral-500 text-[10px]">${inq.createdAt ? inq.createdAt.split('T')[0] : ''}</span>
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] bg-amber-copper/20 text-amber-glow border border-amber-glow/30 uppercase font-bold">${escapeHTML(INQUIRY_LABELS[inq.type] || inq.type)}</span>
+              <span class="text-neutral-500 text-[10px]">${escapeHTML((inq.createdAt || '').split('T')[0])}</span>
             </div>
             <h4 class="font-serif text-lg font-bold text-white">${escapeHTML(inq.name)}</h4>
             <div class="text-xs text-neutral-400 mt-1 space-y-0.5">
               <div>Telefon: <a href="tel:${escapeHTML(inq.phone)}" class="text-white hover:text-amber-glow font-mono">${escapeHTML(inq.phone)}</a></div>
               <div>E-mail: <a href="mailto:${escapeHTML(inq.email)}" class="text-white hover:text-amber-glow">${escapeHTML(inq.email)}</a></div>
-              <div>Počet hostů: <strong class="text-white">${inq.guestCount} osob</strong></div>
-              <div>Termín: <strong class="text-amber-glow">${inq.preferredDate || 'Dle domluvy'}</strong></div>
+              <div>Počet hostů: <strong class="text-white">${Number(inq.guestCount) || 'neuvedeno'}</strong></div>
+              <div>Termín: <strong class="text-amber-glow">${escapeHTML(inq.preferredDate || 'Dle domluvy')}</strong></div>
             </div>
-            ${inq.note ? `<p class="mt-3 text-xs text-neutral-300 bg-lodge-900 p-2.5 rounded-xl border border-white/5 italic">"${escapeHTML(inq.note)}"</p>` : ''}
+            ${inq.note ? `<p class="mt-3 text-xs text-neutral-300 bg-lodge-900 p-2.5 rounded-xl border border-white/5 italic whitespace-pre-line">"${escapeHTML(inq.note)}"</p>` : ''}
           </div>
 
           <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
@@ -941,7 +997,7 @@
     // -------------------------------------------------------------
     async function loadSettings() {
       try {
-        const res = await fetch('/api/settings');
+        const res = await adminFetch('/api/settings');
         if (res.ok) {
           const data = await res.json();
           const s = data.settings || {};
@@ -961,6 +1017,10 @@
             document.getElementById('cfgAnnBadge').value = s.announcement.badge || '';
             document.getElementById('cfgAnnText').value = s.announcement.text || '';
           }
+
+          // Prices
+          document.getElementById('cfgCottagePrice').value = s.cottagePricePerNight ?? '';
+          document.getElementById('cfgCityTax').value = s.cityTaxPerAdultNight ?? '';
 
           // Contact
           document.getElementById('cfgContactPerson').value = s.contactPerson || 'Radek Šíma';
@@ -986,34 +1046,29 @@
       };
 
       try {
-        const res = await fetch('/api/settings', {
+        const res = await adminFetch('/api/settings', {
           method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${adminToken}`
-          },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
         if (res.ok && data.ok) {
           fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-emerald-900/60 border border-emerald-500/40 text-emerald-200 block';
-          fb.textContent = '✓ Nastavení Previo bylo úspěšně uloženo a aplikováno na web!';
+          fb.textContent = '✓ Nastavení Previo bylo uloženo. Web ho zatím nepoužívá.';
           document.getElementById('kpiPrevioId').textContent = payload.previo.hotelId;
           setTimeout(() => fb.classList.add('hidden'), 3500);
         } else {
           fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-red-900/60 border border-red-500/40 text-red-200 block';
-          fb.textContent = data.error || 'Chyba při ukládání nastavení.';
+          fb.textContent = errorText(data, 'Chyba při ukládání nastavení.');
         }
       } catch (err) {
-        fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-emerald-900/60 border border-emerald-500/40 text-emerald-200 block';
-        fb.textContent = '✓ Nastavení uloženo lokálně.';
-        setTimeout(() => fb.classList.add('hidden'), 3500);
+        fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-red-900/60 border border-red-500/40 text-red-200 block';
+        fb.textContent = 'Server neodpovídá, nastavení se neuložilo.';
       }
     }
 
     function testPrevioLink() {
       const url = document.getElementById('cfgPrevioUrl')?.value;
-      if (url) window.open(url, '_blank');
+      if (/^https:\/\//.test(url || '')) window.open(url, '_blank', 'noopener');
     }
 
     async function handleContentSave(e) {
@@ -1027,25 +1082,27 @@
         },
         contactPerson: document.getElementById('cfgContactPerson').value.trim(),
         phone: document.getElementById('cfgPhone').value.trim(),
-        email: document.getElementById('cfgEmail').value.trim()
+        email: document.getElementById('cfgEmail').value.trim(),
+        cottagePricePerNight: Number(document.getElementById('cfgCottagePrice').value),
+        cityTaxPerAdultNight: Number(document.getElementById('cfgCityTax').value)
       };
 
       try {
-        const res = await fetch('/api/settings', {
+        const res = await adminFetch('/api/settings', {
           method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${adminToken}`
-          },
           body: JSON.stringify(payload)
         });
         if (res.ok) {
           fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-emerald-900/60 border border-emerald-500/40 text-emerald-200 block';
           fb.textContent = '✓ Informace o resortu byly uloženy a okamžitě se projeví na webu.';
           setTimeout(() => fb.classList.add('hidden'), 3500);
+        } else {
+          fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-red-900/60 border border-red-500/40 text-red-200 block';
+          fb.textContent = errorText(await res.json(), 'Změny se nepodařilo uložit.');
         }
       } catch (err) {
-        alert('Uloženo lokálně.');
+        fb.className = 'text-xs py-3 px-4 rounded-xl font-medium bg-red-900/60 border border-red-500/40 text-red-200 block';
+        fb.textContent = 'Server neodpovídá, změny se neuložily.';
       }
     }
 
@@ -1099,28 +1156,44 @@
       const list = document.getElementById('adminReviewsList');
       if (!list) return;
       try {
-        const res = await fetch('/api/reviews');
+        const res = await adminFetch('/api/reviews');
         if (res.ok) {
           const data = await res.json();
           const items = data.items || [];
-          list.innerHTML = items.map(r => `
+          list.innerHTML = items.length === 0 ? '<div class="text-center p-8 text-neutral-500">Zatím nepřišla žádná recenze.</div>' : items.map(r => `
             <div class="glass-card rounded-2xl p-5 border border-white/10 flex items-start justify-between gap-4">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
                   <span class="font-bold text-white text-sm">${escapeHTML(r.name)}</span>
-                  <span class="text-amber-glow font-bold">${'★'.repeat(r.rating || 5)}</span>
-                  <span class="text-[10px] text-neutral-500 font-mono">${r.date || ''}</span>
+                  <span class="text-amber-glow font-bold">${'★'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 1)))}</span>
+                  <span class="text-[10px] text-neutral-500 font-mono">${escapeHTML(r.date || '')}</span>
                 </div>
                 <div class="text-xs text-amber-glow/80 font-mono">${escapeHTML(r.stay || '')}</div>
                 <p class="text-xs text-neutral-300 italic pt-1">"${escapeHTML(r.text)}"</p>
               </div>
-              <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-500/30">Schváleno</span>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="px-2 py-0.5 rounded text-[10px] border ${r.approved ? 'bg-emerald-950 text-emerald-400 border-emerald-500/30' : 'bg-amber-950 text-amber-300 border-amber-500/40'}">${r.approved ? 'Zveřejněno' : 'Čeká na schválení'}</span>
+                <button data-id="${escapeHTML(r.id)}" onclick="setReviewApproval(this.dataset.id, ${!r.approved})" class="px-3 py-1.5 bg-lodge-800 hover:bg-lodge-700 text-amber-glow rounded-lg text-xs font-semibold border border-white/10 transition">${r.approved ? 'Skrýt z webu' : 'Schválit'}</button>
+              </div>
             </div>
           `).join('');
         }
       } catch (e) {
-        // Fallback
+        console.warn('Could not load reviews:', e);
       }
+    }
+
+    async function setReviewApproval(id, approved) {
+      try {
+        const res = await adminFetch(`/api/reviews/${encodeURIComponent(id)}`, {
+          method: 'PUT',
+          body: JSON.stringify({ approved })
+        });
+        if (!res.ok) alert(errorText(await res.json(), 'Recenzi se nepodařilo upravit.'));
+      } catch (e) {
+        alert('Server neodpovídá, změna se neuložila.');
+      }
+      loadAdminReviews();
     }
 
     // -------------------------------------------------------------
@@ -1138,11 +1211,10 @@
       const fb = document.getElementById('manualBookingFeedback');
       const payload = {
         unitId: document.getElementById('manualUnitId').value,
-        unitName: document.getElementById('manualUnitId').selectedOptions[0].text,
         checkin: document.getElementById('manualCheckin').value,
         checkout: document.getElementById('manualCheckout').value,
-        adults: 2,
-        children: 0,
+        adults: Number(document.getElementById('manualAdults').value),
+        children: Number(document.getElementById('manualChildren').value),
         customer: {
           firstName: document.getElementById('manualFirstName').value.trim(),
           lastName: document.getElementById('manualLastName').value.trim(),
@@ -1153,9 +1225,8 @@
       };
 
       try {
-        const res = await fetch('/api/bookings', {
+        const res = await adminFetch('/api/bookings', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
@@ -1170,7 +1241,7 @@
           }, 1200);
         } else {
           fb.className = 'text-xs py-2 px-3 rounded-lg bg-red-900/60 text-red-200 border border-red-500/40 block';
-          fb.textContent = data.error || 'Chyba při ukládání.';
+          fb.textContent = errorText(data, 'Chyba při ukládání.');
         }
       } catch (err) {
         alert('Chyba spojení');
@@ -1182,9 +1253,19 @@
     // -------------------------------------------------------------
     function exportBookingsCSV() {
       if (allBookings.length === 0) return alert('Žádná data pro export.');
-      let csv = 'Kód;Vytvořeno;Stav;Jméno;E-mail;Telefon;Jednotka;Příjezd;Odjezd;Cena (Kč);VS\n';
+      // Apostrof brání tomu, aby Excel spustil text od hosta jako vzorec.
+      const cell = value => {
+        let text = String(value ?? '');
+        if (/^[=+\-@\t]/.test(text) && !/^\+[\d ()/.-]+$/.test(text)) text = `'${text}`;
+        return `"${text.replace(/"/g, '""')}"`;
+      };
+      let csv = 'Kód;Vytvořeno;Stav;Jméno;E-mail;Telefon;Jednotka;Příjezd;Odjezd;Dospělí;Děti;Mazlíček;Cena (Kč);Poznámka\n';
       allBookings.forEach(b => {
-        csv += `"${b.code}";"${b.createdAt || ''}";"${b.status}";"${b.customer?.firstName || ''} ${b.customer?.lastName || ''}";"${b.customer?.email || ''}";"${b.customer?.phone || ''}";"${b.unitName || b.unitId}";"${b.checkin}";"${b.checkout || ''}";"${b.totalPrice}";"${b.payment?.variableSymbol || ''}"\n`;
+        csv += [
+          b.code, b.createdAt, b.status, `${b.customer?.firstName || ''} ${b.customer?.lastName || ''}`,
+          b.customer?.email, b.customer?.phone, b.unitName || b.unitId, b.checkin, b.checkout,
+          b.adults, b.children, b.addons?.pet ? 'ano' : 'ne', b.totalPrice, b.customer?.note
+        ].map(cell).join(';') + '\n';
       });
 
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
@@ -1217,14 +1298,14 @@
             <tbody>
               ${allBookings.map(b => `
                 <tr style="border-bottom: 1px solid #ddd;">
-                  <td style="padding: 6px; font-weight: bold;">${b.code}</td>
-                  <td style="padding: 6px;">${b.customer?.firstName || ''} ${b.customer?.lastName || ''}</td>
-                  <td style="padding: 6px;">${b.customer?.phone || ''}</td>
-                  <td style="padding: 6px;">${b.unitName || b.unitId}</td>
-                  <td style="padding: 6px;">${b.checkin}</td>
-                  <td style="padding: 6px;">${b.checkout || ''}</td>
-                  <td style="padding: 6px;">${b.totalPrice} Kč</td>
-                  <td style="padding: 6px;">${b.status}</td>
+                  <td style="padding: 6px; font-weight: bold;">${escapeHTML(b.code)}</td>
+                  <td style="padding: 6px;">${escapeHTML(b.customer?.firstName || '')} ${escapeHTML(b.customer?.lastName || '')}</td>
+                  <td style="padding: 6px;">${escapeHTML(b.customer?.phone || '')}</td>
+                  <td style="padding: 6px;">${escapeHTML(b.unitName || b.unitId)}</td>
+                  <td style="padding: 6px;">${escapeHTML(b.checkin)}</td>
+                  <td style="padding: 6px;">${escapeHTML(b.checkout || '')}</td>
+                  <td style="padding: 6px;">${escapeHTML(b.totalPrice)} Kč</td>
+                  <td style="padding: 6px;">${escapeHTML(b.status)}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -1241,14 +1322,14 @@
       area.innerHTML = `
         <div style="font-family: sans-serif; padding: 30px; border: 2px solid #000;">
           <h2>Ubytovací karta hosta · Resort Koloděje</h2>
-          <p>Kód rezervace: <strong>${b.code}</strong> | Stav: <strong>${b.status}</strong></p>
+          <p>Kód rezervace: <strong>${escapeHTML(b.code)}</strong> | Stav: <strong>${escapeHTML(b.status)}</strong></p>
           <hr>
-          <p><strong>Host:</strong> ${b.customer?.firstName || ''} ${b.customer?.lastName || ''}</p>
-          <p><strong>Telefon:</strong> ${b.customer?.phone || ''} | <strong>E-mail:</strong> ${b.customer?.email || ''}</p>
-          <p><strong>Jednotka:</strong> ${b.unitName || b.unitId}</p>
-          <p><strong>Termín:</strong> ${b.checkin} → ${b.checkout || ''}</p>
-          <p><strong>Cena k úhradě:</strong> ${b.totalPrice} Kč (VS: ${b.payment?.variableSymbol || '-'})</p>
-          <p><strong>Poznámka:</strong> ${b.customer?.note || 'Bez poznámky'}</p>
+          <p><strong>Host:</strong> ${escapeHTML(b.customer?.firstName || '')} ${escapeHTML(b.customer?.lastName || '')}</p>
+          <p><strong>Telefon:</strong> ${escapeHTML(b.customer?.phone || '')} | <strong>E-mail:</strong> ${escapeHTML(b.customer?.email || '')}</p>
+          <p><strong>Jednotka:</strong> ${escapeHTML(b.unitName || b.unitId)}</p>
+          <p><strong>Termín:</strong> ${escapeHTML(b.checkin)} → ${escapeHTML(b.checkout || '')}</p>
+          <p><strong>Cena k úhradě:</strong> ${escapeHTML(b.totalPrice)} Kč</p>
+          <p><strong>Poznámka:</strong> ${escapeHTML(b.customer?.note || 'Bez poznámky')}</p>
           <br><br>
           <div style="display: flex; justify-content: space-between;">
             <div>Podpis hosta: ..............................</div>
@@ -1260,7 +1341,7 @@
     }
 
     function escapeHTML(str) {
-      if (!str) return '';
+      if (str === null || str === undefined) return '';
       return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -1280,22 +1361,25 @@
     // -------------------------------------------------------------
     // Initializer
     // -------------------------------------------------------------
+    let clockTimer = null;
+
     function initAdmin() {
+      document.getElementById('loginGate').classList.add('hidden');
       loadBookings();
       loadInquiries();
       loadSettings();
       renderPhotoBank();
       loadAdminReviews();
-      setInterval(updateClock, 1000);
+      clockTimer = clockTimer || setInterval(updateClock, 1000);
       updateClock();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Check if already authenticated
-      if (adminToken) {
-        document.getElementById('loginGate').classList.add('hidden');
-        initAdmin();
-      }
+      // Uložené přihlášení nejdřív ověří server
+      if (!adminToken) return;
+      adminFetch('/api/auth/verify')
+        .then(res => { if (res.ok) initAdmin(); })
+        .catch(() => showLogin('Server neodpovídá. Zkuste to prosím za chvíli.'));
     });
   </script>
 </body>

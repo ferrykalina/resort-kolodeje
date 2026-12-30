@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "description": "Oficiální web Resort Koloděje nad Lužnicí",
   "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
   "scripts": {
-    "start": "node server.js",
-    "test": "node test_resort_kolodeje.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test \"test/**/*.test.js\""
   },
   "keywords": [
     "resort",
