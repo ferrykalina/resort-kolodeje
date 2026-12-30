@@ -55,7 +55,7 @@ window.I18N = {
     sendBook: 'Send a no-obligation enquiry', privacy: 'We’ll only use your details to deal with your enquiry.',
     lookH: 'Already sent an enquiry? Check its status', code: 'Enquiry code', check: 'Show',
     // areál
-    areaH: 'Already open', areaP: 'Everything is just a few steps from the cottages.',
+    areaH: 'Around the resort', areaP: 'Everything is just a few steps from the cottages.',
     a1h: 'U Zvířátek snack bar', a1: 'Covered terrace and outdoor seating. Please call to check opening hours.', a2h: 'Jetty and hire', a2: 'Equipment for water and land, subject to availability.',
     a3h: 'Mini zoo', a3: 'Goats and hens that children love.', a4h: 'Playground', a4: 'Swings, a slide and climbing frames.', a5h: 'Sports court', a5: 'Fenced and multi-purpose.', a6h: 'Self-service bar', a6: 'Seating under parasols.',
     // wellness, sál, bowling, hotel
@@ -105,7 +105,7 @@ window.I18N = {
     sendBook: 'Unverbindlich anfragen', privacy: 'Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu bearbeiten.',
     lookH: 'Schon angefragt? Hier sehen Sie den Stand', code: 'Anfragecode', check: 'Anzeigen',
     // areál
-    areaH: 'Das ist schon geöffnet', areaP: 'Alles nur ein paar Schritte von den Häusern entfernt.',
+    areaH: 'Was Sie im Resort finden', areaP: 'Alles ist nur ein paar Schritte von den Häusern entfernt.',
     a1h: 'Imbiss U Zvířátek', a1: 'Überdachte Terrasse und Plätze im Freien. Die Öffnungszeiten erfragen Sie bitte telefonisch.', a2h: 'Steg und Verleih', a2: 'Ausrüstung für Wasser und Land, je nach Verfügbarkeit.',
     a3h: 'Mini-Zoo', a3: 'Ziegen und Hühner, die Kinder gernhaben.', a4h: 'Spielplatz', a4: 'Schaukeln, Rutsche und Klettergerüste.', a5h: 'Sportplatz', a5: 'Eingezäunt und vielseitig nutzbar.', a6h: 'Selbstbedienungsbar', a6: 'Sitzplätze unter Sonnenschirmen.',
     // wellness, sál, bowling, hotel
