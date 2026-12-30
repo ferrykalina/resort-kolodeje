@@ -27,6 +27,7 @@ async function api(path, body) {
 const views = [...document.querySelectorAll('[data-view]')];
 let current = '';
 function route(first) {
+  if (location.hash === '#cely-resort') history.replaceState(null, '', '#skupiny'); // dřívější název
   const id = decodeURIComponent(location.hash.slice(1)), target = id ? $(id) : null;
   const own = views.find(v => v.dataset.view === id) || target?.closest('[data-view]');
   if (id === 'obsah') return;
