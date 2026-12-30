@@ -99,9 +99,9 @@ document.addEventListener('click', e => {
 for (const b of document.querySelectorAll('[data-book]')) if (PREVIO[b.dataset.book]) { b.href = PREVIO[b.dataset.book]; b.dataset.t = 'bookHour'; b.target = '_blank'; b.rel = 'noopener'; }
 
 /* ---------- galerie ---------- */
-const PH = [['hero-reka', 'gArea'], ['domky', 'gCot'], ['chatky-terasa', 'gCot'], ['chatky-obyvaci-prostor', 'gCot'], ['chatky-loznice', 'gCot'], ['chatky-kuchyne', 'gCot'], ['obcerstveni-vecer-foto', 'gArea'], ['obcerstveni-bar-foto', 'gArea'], ['chata-ruzova', 'gCot'], ['obcerstveni-posezeni-foto', 'gArea'], ['pujcovna', 'gArea'], ['mini-zoo-kozy-slepice', 'gArea'], ['detske-hriste', 'gArea'], ['obcerstveni-interier-foto', 'gArea'], ['wellness-prostor-foto-2', 'gNew'], ['wellness-vizualizace', 'gNew'], ['odpocivarna-vizualizace-1', 'gNew'], ['bowling-vizualizace', 'gNew'], ['sal-prostor-dnes', 'gNew'], ['hotel-exterier-foto', 'gNew']];
+const PH = [['hero-reka', 'gArea'], ['hero-hotel-vizualizace', 'gNew'], ['domky', 'gCot'], ['chatky-terasa', 'gCot'], ['chatky-obyvaci-prostor', 'gCot'], ['chatky-loznice', 'gCot'], ['chatky-kuchyne', 'gCot'], ['obcerstveni-vecer-foto', 'gArea'], ['obcerstveni-bar-foto', 'gArea'], ['chata-ruzova', 'gCot'], ['obcerstveni-posezeni-foto', 'gArea'], ['pujcovna', 'gArea'], ['mini-zoo-kozy-slepice', 'gArea'], ['detske-hriste', 'gArea'], ['obcerstveni-interier-foto', 'gArea'], ['bazen-vizualizace', 'gNew'], ['wellness-vizualizace', 'gNew'], ['odpocivarna-vizualizace-1', 'gNew'], ['bowling-vizualizace', 'gNew'], ['sal-vizualizace', 'gNew'], ['hotel-exterier-foto', 'gNew']];
 let filter = 'gAll', shown = [], box = 0;
-const cap = f => t('g.' + f) + (f.includes('vizualizace') ? ` (${t('vizCap')})` : '');
+const cap = f => t('g.' + f);
 function drawGal() {
   $('filters').innerHTML = ['gAll', 'gCot', 'gArea', 'gNew'].map(f => `<button aria-pressed="${f === filter}" data-f="${f}">${t(f)}</button>`).join('');
   shown = PH.filter(p => filter === 'gAll' || p[1] === filter).map(p => p[0]);
