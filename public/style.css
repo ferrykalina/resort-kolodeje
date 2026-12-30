@@ -1,7 +1,7 @@
 :root{color-scheme:light;--sky:#38b6ff;--wine:#b2003e;--cream:#f1ede2;--orange:#ff6d32;--amber:#f3960a;--teal:#268c91;--ink:#0b0b0b;--c:#a9c4fb}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:84px;scroll-behavior:smooth}
+html{scroll-padding-top:112px;scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Titillium Web",system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;object-fit:cover}
 h1,h2,h3,p,figure,dl,dd,ul{margin:0;padding:0}
@@ -20,7 +20,7 @@ section{position:relative}
 .hp{position:absolute!important;left:-9999px}
 
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:6px max(2.5vw,16px);background:#fff}
-.logo img{height:64px;width:auto}.at-uvod .logo img{visibility:hidden}.logo{margin-right:auto;flex:none}
+.logo img{height:92px;width:auto}.at-uvod .logo img{visibility:hidden;height:54px}.logo{margin-right:auto;flex:none}
 header nav{display:flex;align-items:center;gap:4px}
 header nav>a{padding:10px 11px;text-decoration:none;font-weight:600;white-space:nowrap}header nav>a:hover,header nav>a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .langs{display:flex;margin-left:6px}.langs button{min-width:40px;height:44px;border:0;background:none;color:#555;font-weight:600}.langs [aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -4px var(--sky)}
@@ -109,7 +109,7 @@ dialog button{border:0;background:none;color:#fff;font-size:44px;width:64px;heig
 
 @media(max-width:1000px){
  .menu{display:block}header nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:8px 16px 20px;border-bottom:3px solid var(--sky)}header nav.open{display:flex}header nav>a{font-size:20px}
- .logo img{height:54px}
+ .logo img{height:74px}
  .rounds{flex-wrap:wrap;max-width:620px;gap:12px}.rounds a{flex:0 0 calc(33.3% - 8px);max-width:none;padding:0 10px}.rounds .r0{flex-basis:62%;max-width:380px;margin-inline:15%}.rounds .r5{margin-inline:-6px 0}
 }
 @media(max-width:860px){
