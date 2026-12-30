@@ -42,7 +42,7 @@ header nav>a{padding:10px 11px;text-decoration:none;font-weight:600;white-space:
 .top figure{position:relative}.top figure img{position:absolute;inset:0;width:100%;height:100%}
 .sky{background:var(--sky)}.amber{background:var(--amber)}.wine{background:var(--wine);color:#fff}.top.teal{background:#1d7579;color:#fff}.cream{background:var(--cream)}.orange{background:var(--orange)}
 .top.wide{display:flex;flex-direction:column;min-height:0}.wide figure{order:-1;height:auto}.wide figure img{position:static;display:block;height:auto;aspect-ratio:1942/809;max-height:72vh;object-position:50% 40%}.wide .txt{padding-block:clamp(28px,3.4vw,48px)}
-.wide .viz{top:auto;bottom:12px}#hotel img{object-position:50% 22%}
+#hotel img{object-position:50% 22%}
 .jump{display:flex;flex-wrap:wrap;gap:8px}.jump a{background:#fff;color:var(--ink);border-radius:99px;padding:9px 18px;font-weight:600;font-size:17px;text-decoration:none}.jump a:hover{background:var(--ink);color:#fff}
 .slot{display:flex;flex-direction:column;align-items:flex-start;gap:16px}.wine .btn,.top.teal .btn{background:#fff;color:var(--ink)}
 .facts.wide{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:0;padding-block:clamp(40px,6vw,76px);gap:30px 36px}.facts.wide dt{font-size:25px}
