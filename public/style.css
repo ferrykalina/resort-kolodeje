@@ -26,11 +26,27 @@ header nav>a{padding:10px 11px;text-decoration:none;font-weight:600;white-space:
 .langs{display:flex;margin-left:6px}.langs button{min-width:40px;height:44px;border:0;background:none;color:#555;font-weight:600}.langs [aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -4px var(--sky)}
 .menu{display:none;min-height:44px;border:0;background:none;font-weight:600}
 
-.home .hotel-big{width:100%;height:clamp(300px,60vh,720px);object-position:50% 4%}
-.home h1{position:absolute;left:max(4vw,16px);top:clamp(24px,5vh,56px);max-width:6.5em;font-size:clamp(34px,4.2vw,72px)}
-.rounds{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,2vw,34px);max-width:1360px;margin:clamp(-96px,-6vw,-44px) auto 0;padding:0 max(3vw,16px) 12px}
-.rounds a{text-align:center;text-decoration:none;line-height:1.25}.rounds img{width:100%;aspect-ratio:1;border-radius:50%;border:6px solid #fff;margin-bottom:8px;transition:scale .25s}.rounds a:hover img{scale:1.04}
-.rounds b{display:block;font-size:clamp(17px,1.8vw,26px)}.rounds a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}.rounds span{display:block;font-size:clamp(14px,1.15vw,17px);text-wrap:balance}
+/* úvod: telefon a tablet mají hotel a fotky, počítač logo, barevná kolečka a řeku */
+@media(max-width:1000px){
+.mark img,.river{display:none}
+.home .hotel-big{width:100%;height:clamp(300px,44vh,560px);object-position:50% 4%}
+.home h1{padding:22px max(3vw,16px) 18px}
+.rounds{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,2vw,34px);padding:0 max(3vw,16px) 12px}
+.rounds a{text-align:center;text-decoration:none;line-height:1.25}.rounds img{width:100%;aspect-ratio:1;border-radius:50%;margin-bottom:8px}
+.rounds b{display:block;font-size:17px}.rounds span{display:none}
+}
+@media(min-width:1001px){
+.hotel-big,.rounds img{display:none}.at-uvod .logo img{visibility:hidden;height:54px}
+.home{padding:20px max(3vw,16px) 0;text-align:center;background:#fff;overflow:clip}
+.mark{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,44px);margin-bottom:clamp(14px,2.4vh,30px)}
+.mark img{width:clamp(210px,23vw,330px);height:auto}.mark h1{font-size:clamp(26px,3vw,44px);max-width:9em;text-align:left}
+.rounds{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.1vw,18px);max-width:1500px;margin:auto}
+.rounds a{flex:1 1 0;max-width:225px;aspect-ratio:1;border-radius:50%;padding:0 1.1vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;line-height:1.2;white-space:normal;transition:scale .2s}
+.rounds a:hover{scale:1.05;text-decoration:none}.rounds b{font-size:clamp(19px,1.8vw,29px);line-height:1.1}.rounds span{font-weight:400;font-size:clamp(14px,1.1vw,17px);max-width:10.5em}
+.rounds .r0{flex-grow:1.75;max-width:390px;background:var(--sky)}.rounds .r0 b{font-size:clamp(32px,3.4vw,54px)}.rounds .r0 span{font-size:clamp(16px,1.4vw,21px)}
+.r1{background:var(--amber)}.r2{background:var(--wine);color:#fff}.r3{background:#1d7579;color:#fff}.r4{background:var(--cream)}.r5{background:var(--orange)}
+.river{width:calc(100% + 2*max(3vw,16px));max-width:none;margin:clamp(-190px,-11vw,-90px) calc(-1*max(3vw,16px)) 0;height:clamp(300px,34vw,600px);object-position:50% 62%}
+}
 
 .top{display:grid;grid-template-columns:1fr 1.15fr;min-height:min(66vh,620px)}
 .top .txt{padding:clamp(32px,5vw,72px) max(4vw,16px) clamp(32px,5vw,72px) calc(max(0px,(100vw - 1240px)/2) + max(5vw,16px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
@@ -105,13 +121,11 @@ dialog button{border:0;background:none;color:#fff;font-size:44px;width:64px;heig
 @media(max-width:1000px){
  .menu{display:block}header nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:8px 16px 20px;border-bottom:3px solid var(--sky)}header nav.open{display:flex}header nav>a{font-size:20px}
  .logo img{height:74px}
- .rounds span{display:none}.home .hotel-big{height:clamp(300px,44vh,560px)}
 }
 @media(max-width:860px){
  .stay,.contact .in,.top{grid-template-columns:minmax(0,1fr)}.top:not(.wide) figure{order:-1;height:clamp(220px,46vw,380px)}.top .txt{padding-block:32px 40px}
  .mosaic{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "c d" "e f"}.mosaic img,.mosaic .c img,.mosaic .d img{height:200px;flex:none}.mosaic .a img{height:280px}
  .trips ul,.packs ul{grid-template-columns:1fr;gap:16px}
- .home h1{position:static;max-width:none;padding:22px max(3vw,16px) 18px}.rounds{margin-top:0}.rounds img{border:0}
 }
 @media(max-width:640px){
  h1,h2{hyphens:auto}
