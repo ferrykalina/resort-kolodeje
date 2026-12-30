@@ -53,7 +53,7 @@ const STATUS_PENDING = 'Čeká na potvrzení';
 const STATUS_CANCELLED = 'Stornováno';
 const BOOKING_STATUSES = [STATUS_PENDING, 'Potvrzeno', 'Zaplaceno', STATUS_CANCELLED];
 
-const INQUIRY_TYPES = ['wellness', 'bowling', 'sal', 'svatba', 'firma', 'hotel', 'pujcovna', 'jine'];
+const INQUIRY_TYPES = ['wellness', 'bowling', 'sal', 'svatba', 'firma', 'hotel', 'pujcovna', 'domky', 'resort', 'balicek', 'jine'];
 
 const PUBLIC_SETTINGS = [
   'phone', 'email', 'contactPerson', 'address',

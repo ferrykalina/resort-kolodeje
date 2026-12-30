@@ -385,7 +385,7 @@ describe('rezervace', () => {
 
 describe('poptávky a recenze', () => {
   test('poptávka se uloží a vrátí jen id', async () => {
-    for (const type of ['wellness', 'bowling', 'sal', 'svatba', 'firma', 'hotel', 'pujcovna', 'jine']) {
+    for (const type of ['wellness', 'bowling', 'sal', 'svatba', 'firma', 'hotel', 'pujcovna', 'domky', 'resort', 'balicek', 'jine']) {
       const res = await s.api('POST', '/api/inquiries', inquiry({ type }));
       assert.equal(res.status, 201);
       assert.deepEqual(res.json, { ok: true, inquiry: { id: res.json.inquiry.id } });

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resort Koloděje nad Lužnicí</title>
-<meta name="description" content="Pět barevných domků až pro 7 osob přímo u řeky Lužnice v jižních Čechách. Vyberte termín a pošlete nezávaznou poptávku.">
+<meta name="description" content="Domky u řeky, bowling, wellness, půjčovna a společenský sál na jednom místě u Lužnice v jižních Čechách.">
 <meta property="og:title" content="Resort Koloděje nad Lužnicí">
-<meta property="og:description" content="Pět barevných domků přímo u řeky Lužnice v jižních Čechách.">
+<meta property="og:description" content="Ubytování, bowling, wellness a půjčovna u řeky Lužnice v jižních Čechách.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/logo.webp">
@@ -16,52 +16,72 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#domky" data-t="skip">Přejít na rezervaci</a>
-<p class="demo" id="demo" hidden data-t="demo">Náhled webu: obsazenost je ukázková a poptávky se nikam neodesílají.</p>
+<a class="skip" href="#obsah" data-t="skip">Přejít na obsah</a>
+<p class="demo" id="demo" hidden data-t="demo">Náhled webu: zprávy z formuláře se nikam neodesílají.</p>
 
 <header>
-  <a class="logo" href="#top"><img src="img/logo.webp" alt="Resort Koloděje" width="480" height="279"></a>
+  <a class="logo" href="#uvod"><img src="img/logo.webp" alt="Resort Koloděje" width="480" height="279"></a>
   <button id="menuBtn" class="menu" aria-expanded="false" aria-controls="nav" data-t="menu">Menu</button>
   <nav id="nav">
-    <a href="#domky" data-t="navCottages">Domky</a>
-    <a href="#areal" data-t="navArea">Areál</a>
-    <a href="#wellness" data-t="navWellness">Wellness</a>
-    <a href="#akce" data-t="navEvents">Bowling a sál</a>
-    <a href="#galerie" data-t="navGallery">Fotky</a>
+    <a href="#ubytovani" data-t="nStay">Ubytování</a>
+    <a href="#bowling">Bowling</a>
+    <a href="#wellness">Wellness</a>
+    <a href="#pujcovna" data-t="nRent">Půjčovna</a>
+    <a href="#sal" data-t="nHall">Sál</a>
     <a href="#kontakt" data-t="navContact">Kontakt</a>
     <div class="langs" role="group" aria-label="Jazyk / Language">
       <button data-lang="cs" lang="cs" aria-label="Čeština">CZ</button><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="de" lang="de" aria-label="Deutsch">DE</button>
     </div>
   </nav>
-  <a class="btn" href="#domky" data-t="book">Rezervovat</a>
 </header>
 
-<main id="top">
-<section class="hero">
-  <img class="photo" src="img/hero-reka.webp" alt="Loď, paddleboard a šlapadlo u mola na řece Lužnici" data-ta="altHero" width="2000" height="1125" fetchpriority="high">
-  <div class="disc">
-    <h1 data-t="h1">Místo, kde se zastaví čas</h1>
-    <p data-t="lead">Pět barevných domků přímo u Lužnice v jižních Čechách. Každý až pro sedm lidí.</p>
-  </div>
+<main id="obsah" tabindex="-1">
+<div data-view="uvod">
+<section class="home">
+  <div class="mark"><img src="img/logo-velke.webp" alt="Resort Koloděje" width="900" height="523"><h1 data-t="h1">Místo, kde se zastaví čas</h1></div>
+  <nav class="rounds" aria-label="Sekce" data-ta="sections">
+    <a class="r0" href="#ubytovani"><b data-t="nStay">Ubytování</b><span data-t="rStay">Domky u řeky, hotel a celý resort</span></a>
+    <a class="r1" href="#bowling"><b>Bowling</b><span data-t="rBowl">Dvě dráhy a sport bar</span></a>
+    <a class="r2" href="#wellness"><b>Wellness</b><span data-t="rWell">Bazén, vířivka a sauny</span></a>
+    <a class="r3" href="#pujcovna"><b data-t="nRent">Půjčovna</b><span data-t="rRent">Na vodu i na souš</span></a>
+    <a class="r4" href="#sal"><b data-t="nHall">Sál</b><span data-t="rHall">Akce až pro 400 lidí</span></a>
+    <a class="r5" href="#u-zviratek"><b>U Zvířátek</b><span data-t="rZoo">Občerstvení a mini zoo</span></a>
+  </nav>
+  <img class="river" src="img/hero-reka.webp" alt="Loď, paddleboard a šlapadlo u mola na řece Lužnici" data-ta="altHero" width="2000" height="1125">
 </section>
+<section id="galerie" class="gal">
+  <div class="in galhead"><h2 data-t="gH">Podívejte se kolem</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filtr fotek" data-ta="gFilter"></div>
+    <div class="arrows"><button id="gPrev" aria-label="Předchozí" data-ta="prevP">‹</button><button id="gNext" aria-label="Další" data-ta="nextP">›</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0"></div>
+</section>
+</div>
 
-<form class="search" id="search">
-  <label><span data-t="arrival">Příjezd</span><input type="date" id="sIn" required></label>
-  <label><span data-t="departure">Odjezd</span><input type="date" id="sOut" required></label>
-  <label><span data-t="guests">Hostů</span><select id="sGuests"><option>1<option selected>2<option>3<option>4<option>5<option>6<option>7</select></label>
-  <button class="btn" data-t="find">Najít volný domek</button>
-  <p id="sMsg" role="status"></p>
-</form>
-
+<div data-view="ubytovani" hidden>
+<section class="top sky">
+  <div class="txt">
+    <h1 data-t="nStay">Ubytování</h1>
+    <p data-t="stayP">Domek u řeky, připravovaný hotel, nebo rovnou celý resort.</p>
+    <p class="jump"><a href="#domky" data-t="cotH">Domky u řeky</a><a href="#hotel">Hotel</a><a href="#cely-resort" data-t="jAll">Celý resort</a><a href="#balicky" data-t="packH">Balíčky</a></p>
+  </div>
+  <figure><img loading="lazy" src="img/domky.webp" alt="Domky u řeky z ptačí perspektivy" data-ta="altStay"></figure>
+</section>
 <section id="domky" class="cottages">
   <div class="in">
-    <h2 data-t="cotH">Vyberte si svou barvu</h2>
-    <p class="sub" data-t="cotP">Domky jsou v provozu. Obsazené dny vidíte v kalendáři, termín vám pak potvrdíme telefonicky nebo e-mailem.</p>
+    <h2 data-t="cotH">Domky u řeky</h2>
+    <p class="sub" data-t="cotP">Pět barevných domků přímo u Lužnice. Jsou v provozu.</p>
     <div class="pick" id="pick" role="radiogroup" aria-label="Domek" data-ta="cottage"></div>
     <div class="stay">
       <div class="look">
         <figure><img id="cotImg" src="img/chata-modra.webp" alt=""><figcaption id="cotName"></figcaption></figure>
         <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="panel">
+        <h3 data-t="echH">Volné termíny a ceny</h3>
+        <p data-t="echP">Obsazenost i ceník domků najdete na e-chalupy.cz, kde je pravidelně aktualizujeme.</p>
+        <a class="btn" data-ech href="https://www.e-chalupy.cz/ubytovani-kolodeje-nad-luznici-resort-kolodeje-domky-o9670" target="_blank" rel="noopener" data-t="echB">Zobrazit na e-chalupy.cz</a>
+        <a class="btn line" href="#kontakt" data-ask="domky" data-t="askCot">Napsat nám o pobyt</a>
         <dl class="facts">
           <div><dt data-t="f1h">Až 7 osob</dt><dd data-t="f1">Dvě ložnice pro 5 osob, přistýlka až pro 2 a dětská postýlka</dd></div>
           <div><dt data-t="f2h">Vlastní kuchyň</dt><dd data-t="f2">Plně vybavená, s varnou deskou a lednicí</dd></div>
@@ -69,98 +89,40 @@
           <div><dt data-t="f4h">Terasa a parkování</dt><dd data-t="f4">Posezení na grilování, místo pro auto i karavan u domku</dd></div>
         </dl>
       </div>
-      <div class="panel" id="panel">
-        <div class="calhead"><button id="prev" type="button" aria-label="Předchozí měsíc" data-ta="prevM">‹</button><h3 data-t="pickDates">Kdy přijedete?</h3><button id="next" type="button" aria-label="Další měsíc" data-ta="nextM">›</button></div>
-        <div id="cal" class="cal"></div>
-        <p id="calMsg" class="hint" role="status"></p>
-        <form id="book" novalidate>
-          <div class="price" id="price"></div>
-          <div class="two">
-            <label><span data-t="adults">Dospělí</span><select id="adults" name="adults"></select></label>
-            <label><span data-t="children">Děti</span><select id="children" name="children"></select></label>
-            <label><span data-t="first">Jméno</span><input id="first" name="firstName" autocomplete="given-name" required maxlength="60"></label>
-            <label><span data-t="last">Příjmení</span><input id="last" name="lastName" autocomplete="family-name" required maxlength="60"></label>
-            <label><span data-t="email">E-mail</span><input id="email" name="email" type="email" autocomplete="email" required maxlength="120"></label>
-            <label><span data-t="phone">Telefon</span><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="25"></label>
-          </div>
-          <label><span data-t="note">Poznámka (nepovinné)</span><textarea id="note" name="note" rows="2" maxlength="1000"></textarea></label>
-          <label class="check"><input type="checkbox" id="pet"><span data-t="pet">Přijedeme se psem</span></label>
-          <label class="hp" aria-hidden="true">Web<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
-          <button class="btn wide" data-t="sendBook">Odeslat nezávaznou poptávku</button>
-          <p class="err" id="bookErr" role="alert"></p>
-          <p class="small" data-t="privacy">Údaje použijeme jen k vyřízení vaší poptávky.</p>
-        </form>
-        <div id="done" class="done" hidden tabindex="-1"></div>
-      </div>
-    </div>
-    <details class="lookup">
-      <summary data-t="lookH">Už jste poptávku poslali? Zkontrolujte její stav</summary>
-      <form id="look">
-        <label><span data-t="code">Kód poptávky</span><input id="lCode" required maxlength="20" autocomplete="off"></label>
-        <label><span data-t="email">E-mail</span><input id="lEmail" type="email" required autocomplete="email"></label>
-        <button class="btn" data-t="check">Zobrazit</button>
-      </form>
-      <div id="lookOut" role="status"></div>
-    </details>
-  </div>
-</section>
-
-<section id="areal" class="area">
-  <div class="in">
-    <h2 data-t="areaH">Co najdete v areálu</h2>
-    <p class="sub" data-t="areaP">Všechno je pár kroků od domků.</p>
-    <div class="mosaic">
-      <figure class="a"><img loading="lazy" src="img/obcerstveni-terasa-foto.webp" alt=""><figcaption><b data-t="a1h">Občerstvení U Zvířátek</b><span data-t="a1">Krytá terasa i posezení venku. Otevírací dobu si prosím ověřte telefonicky.</span></figcaption></figure>
-      <figure class="b"><img loading="lazy" src="img/pujcovna.webp" alt=""><figcaption><b data-t="a2h">Molo a půjčovna</b><span data-t="a2">Vybavení na vodu i na souš, podle aktuální dostupnosti.</span></figcaption></figure>
-      <figure class="c"><img loading="lazy" src="img/mini-zoo-kozy-slepice.webp" alt=""><figcaption><b data-t="a3h">Mini zoo</b><span data-t="a3">Kozy a slepice, které mají děti rády.</span></figcaption></figure>
-      <figure class="d"><img loading="lazy" src="img/detske-hriste.webp" alt=""><figcaption><b data-t="a4h">Dětské hřiště</b><span data-t="a4">Houpačky, skluzavka a prolézačky.</span></figcaption></figure>
-      <figure class="e"><img loading="lazy" src="img/sportoviste.webp" alt=""><figcaption><b data-t="a5h">Sportoviště</b><span data-t="a5">Oplocené a víceúčelové.</span></figcaption></figure>
-      <figure class="f"><img loading="lazy" src="img/samoobsluzny-bar-foto.webp" alt=""><figcaption><b data-t="a6h">Samoobslužný bar</b><span data-t="a6">Posezení pod slunečníky.</span></figcaption></figure>
     </div>
   </div>
 </section>
-
-<section id="wellness" class="well">
-  <img class="photo" loading="lazy" src="img/bazen-vizualizace.webp" alt="Vizualizace vyhřívaného bazénu" data-ta="altPool">
-  <div class="disc teal">
-    <h2 data-t="wH">Wellness pro hosty i pro lidi z okolí</h2>
-    <p data-t="wP">Vyhřívaný bazén, vířivka až pro šest osob, finská, parní a infrasauna a odpočívárna.</p>
-    <p><b data-t="wS">Připravujeme. Termín otevření vám řekneme po telefonu.</b></p>
-    <a class="btn" href="#kontakt" data-ask="wellness" data-t="ask">Zeptat se</a>
-  </div>
-  <span class="viz" data-t="viz">Vizualizace</span>
-</section>
-
-<section id="akce" class="events">
-  <article class="hall">
-    <figure><img loading="lazy" src="img/sal-vizualizace.webp" alt=""><span class="viz" data-t="viz">Vizualizace</span></figure>
-    <div>
-      <p class="huge">400</p>
-      <h2 data-t="sH">lidí se vejde do společenského sálu</h2>
-      <p data-t="sP">Svatby, oslavy, firemní večírky i koncerty. Pódium s projektorem, ozvučení, dva bary a ubytování ve stejném areálu.</p>
-      <a class="btn" href="#kontakt" data-ask="sal" data-t="askHall">Poptat termín sálu</a>
-    </div>
-  </article>
-  <article class="bowl">
-    <figure><img loading="lazy" src="img/bowling-vizualizace.webp" alt=""><span class="viz" data-t="viz">Vizualizace</span></figure>
-    <div>
-      <h2 data-t="bH">Bowling</h2>
-      <p data-t="bP">Dvě dráhy, vlastní bar, pohodlné posezení a velká televize na zápasy.</p>
-      <p><b data-t="bS">Připravujeme.</b></p>
-      <a class="btn" href="#kontakt" data-ask="bowling" data-t="ask">Zeptat se</a>
-    </div>
-  </article>
-  <article class="hotel">
+<section class="pair">
+  <article class="hotel" id="hotel">
     <figure><img loading="lazy" src="img/hero-hotel-vizualizace.webp" alt=""><span class="viz" data-t="viz">Vizualizace</span></figure>
     <div>
-      <h2 data-t="hH">Hotel a restaurace</h2>
-      <p data-t="hP">Nové pokoje v jednom areálu s wellness i bowlingem.</p>
-      <p><b data-t="hS">Otevření plánujeme na začátek roku 2027.</b></p>
+      <p class="tag" data-t="build">Budujeme</p>
+      <h2>Hotel</h2>
+      <p data-t="hP">Moderní pokoje v jednom areálu s restaurací, wellness i bowlingem. Otevření plánujeme na začátek roku 2027.</p>
       <a class="btn" href="#kontakt" data-ask="hotel" data-t="ask">Zeptat se</a>
     </div>
   </article>
+  <article class="whole" id="cely-resort">
+    <div>
+      <p class="huge">100</p>
+      <h2 data-t="wholeH">lůžek, když si pronajmete celý resort</h2>
+      <p data-t="wholeP">Pro svatbu, firemní akci nebo velké setkání. Ubytování spojíte se sálem a dalšími službami přímo v areálu.</p>
+      <a class="btn" href="#kontakt" data-ask="resort" data-t="askAll">Poptat celý resort</a>
+    </div>
+  </article>
 </section>
-
+<section class="packs" id="balicky">
+  <div class="in">
+    <h2 data-t="packH">Balíčky</h2>
+    <p class="sub" data-t="packP">Pobyt spojený se zážitkem. Přesný obsah a ceny právě připravujeme.</p>
+    <ul>
+      <li class="p1"><b data-t="p1h">Wellness balíček</b><span data-t="p1">Pobyt a čas v bazénu a saunách</span></li>
+      <li class="p2"><b data-t="p2h">Bowling balíček</b><span data-t="p2">Pobyt a večer na drahách</span></li>
+      <li class="p3"><b data-t="p3h">Balíček na řece</b><span data-t="p3">Pobyt a vybavení z půjčovny</span></li>
+    </ul>
+    <a class="btn" href="#kontakt" data-ask="balicek" data-t="askPack">Mám zájem o balíček</a>
+  </div>
+</section>
 <section class="trips">
   <div class="in">
     <h2 data-t="tH">Kam vyrazit z domku</h2>
@@ -171,14 +133,94 @@
     </ul>
   </div>
 </section>
+</div>
 
-<section id="galerie" class="gal">
-  <div class="in galhead"><h2 data-t="gH">Podívejte se kolem</h2>
-    <div class="filters" id="filters" role="group" aria-label="Filtr fotek" data-ta="gFilter"></div>
-    <div class="arrows"><button id="gPrev" aria-label="Předchozí" data-ta="prevP">‹</button><button id="gNext" aria-label="Další" data-ta="nextP">›</button></div>
+<div data-view="bowling" hidden>
+<section class="top amber">
+  <div class="txt">
+    <h1 data-t="bH">Bowling</h1>
+    <p data-t="bP">Zahrajte si s rodinou, přáteli nebo kolegy. Bowling připravujeme.</p>
+    <div class="slot"><p><b data-t="price">Ceník</b><br><span data-t="bowlPrice">Cenu za hodinu zveřejníme před otevřením.</span></p>
+    <a class="btn" href="#kontakt" data-book="bowling" data-ask="bowling" data-t="askHour">Domluvit hodinu</a></div>
   </div>
-  <div class="strip" id="strip" tabindex="0"></div>
+  <figure><img loading="lazy" src="img/bowling-vizualizace.webp" alt="Vizualizace bowlingových drah" data-ta="altBowl"><span class="viz" data-t="viz">Vizualizace</span></figure>
 </section>
+<section class="in"><dl class="facts wide">
+  <div><dt data-t="b1h">Dvě dráhy</dt><dd data-t="b1">Pro hru i malé soutěže</dd></div>
+  <div><dt data-t="b2h">Sport bar</dt><dd data-t="b2">Občerstvení přímo u drah</dd></div>
+  <div><dt data-t="b3h">Velká televize</dt><dd data-t="b3">Na společné sledování zápasů</dd></div>
+  <div><dt data-t="b4h">Pohodlné posezení</dt><dd data-t="b4">Pro odpočinek mezi hody</dd></div>
+</dl></section>
+</div>
+
+<div data-view="wellness" hidden>
+<section class="top wine">
+  <div class="txt">
+    <h1 data-t="navWellness">Wellness</h1>
+    <p data-t="wP">Pro hosty resortu i pro lidi z okolí. Wellness připravujeme.</p>
+    <div class="slot"><p><b data-t="price">Ceník</b><br><span data-t="wellPrice">Zveřejníme před otevřením.</span></p>
+    <a class="btn" href="#kontakt" data-book="wellness" data-ask="wellness" data-t="askHour">Domluvit hodinu</a></div>
+  </div>
+  <figure><img loading="lazy" src="img/bazen-vizualizace.webp" alt="Vizualizace vyhřívaného bazénu" data-ta="altPool"><span class="viz" data-t="viz">Vizualizace</span></figure>
+</section>
+<section class="in"><dl class="facts wide">
+  <div><dt data-t="w1h">Bazén</dt><dd data-t="w1">Vyhřívaný, s odpočívárnou hned vedle</dd></div>
+  <div><dt data-t="w2h">Vířivka</dt><dd data-t="w2">Až pro šest osob</dd></div>
+  <div><dt data-t="w3h">Finská sauna</dt><dd data-t="w3">Tradiční suché teplo</dd></div>
+  <div><dt data-t="w4h">Parní sauna</dt><dd data-t="w4">Teplo a pára</dd></div>
+  <div><dt data-t="w5h">Infrasauna</dt><dd data-t="w5">Klidné prohřátí</dd></div>
+  <div><dt data-t="w6h">Odpočívárna</dt><dd data-t="w6">Místo na chvíli klidu mezi saunami</dd></div>
+</dl></section>
+</div>
+
+<div data-view="pujcovna" hidden>
+<section class="top teal">
+  <div class="txt">
+    <h1 data-t="nRent">Půjčovna</h1>
+    <p data-t="rentP">Vybavení na vodu i na souš. Co je zrovna volné a za kolik, vám řekneme po telefonu.</p>
+    <div class="slot"><p><a class="tel" href="tel:+420724289129">+420 724 289 129</a></p>
+    <a class="btn" href="#kontakt" data-ask="pujcovna" data-t="askRent">Rezervovat vybavení</a></div>
+  </div>
+  <figure><img loading="lazy" src="img/pujcovna.webp" alt="Loď u břehu Lužnice" data-ta="altRent"></figure>
+</section>
+</div>
+
+<div data-view="sal" hidden>
+<section class="top cream">
+  <div class="txt">
+    <h1 data-t="sH">Sál až pro 400 lidí</h1>
+    <p data-t="sP">Svatby, oslavy, firemní večírky i koncerty.</p>
+    <div class="slot"><a class="btn" href="#kontakt" data-ask="sal" data-t="askHall">Poptat termín sálu</a></div>
+  </div>
+  <figure><img loading="lazy" src="img/sal-vizualizace.webp" alt="Vizualizace společenského sálu" data-ta="altHall"><span class="viz" data-t="viz">Vizualizace</span></figure>
+</section>
+<section class="in"><dl class="facts wide">
+  <div><dt data-t="s1h">Pódium a projektor</dt><dd data-t="s1">Pro vystoupení i prezentace</dd></div>
+  <div><dt data-t="s2h">Moderní ozvučení</dt><dd data-t="s2">Včetně místa pro kameramana</dd></div>
+  <div><dt data-t="s3h">Dva bary</dt><dd data-t="s3">Ať se nestojí fronty</dd></div>
+  <div><dt data-t="s4h">Ubytování v areálu</dt><dd data-t="s4">Hosté to mají do postele pár kroků</dd></div>
+</dl></section>
+</div>
+
+<div data-view="u-zviratek" hidden>
+<section class="top orange">
+  <div class="txt">
+    <h1 data-t="zH">U Zvířátek</h1>
+    <p data-t="zP">Občerstvení, mini zoo a místo, kde se vyběhají děti. Otevírací dobu si prosím ověřte telefonicky.</p>
+    <div class="slot"><p><a class="tel" href="tel:+420724289129">+420 724 289 129</a></p></div>
+  </div>
+  <figure><img loading="lazy" src="img/obcerstveni-terasa-foto.webp" alt="Krytá terasa občerstvení" data-ta="altZoo"></figure>
+</section>
+<section class="area"><div class="in">
+    <div class="mosaic">
+      <figure class="a"><img loading="lazy" src="img/obcerstveni-vecer-foto.webp" alt=""><figcaption><b data-t="a1h">Občerstvení U Zvířátek</b><span data-t="a1">Krytá terasa i posezení venku.</span></figcaption></figure>
+      <figure class="c"><img loading="lazy" src="img/mini-zoo-kozy-slepice.webp" alt=""><figcaption><b data-t="a3h">Mini zoo</b><span data-t="a3">Kozy a slepice, které mají děti rády.</span></figcaption></figure>
+      <figure class="d"><img loading="lazy" src="img/detske-hriste.webp" alt=""><figcaption><b data-t="a4h">Dětské hřiště</b><span data-t="a4">Houpačky, skluzavka a prolézačky.</span></figcaption></figure>
+      <figure class="e"><img loading="lazy" src="img/sportoviste.webp" alt=""><figcaption><b data-t="a5h">Sportoviště</b><span data-t="a5">Oplocené a víceúčelové.</span></figcaption></figure>
+      <figure class="f"><img loading="lazy" src="img/samoobsluzny-bar-foto.webp" alt=""><figcaption><b data-t="a6h">Samoobslužný bar</b><span data-t="a6">Posezení pod slunečníky.</span></figcaption></figure>
+    </div>
+</div></section>
+</div>
 
 <section id="kontakt" class="contact">
   <div class="in">
@@ -187,20 +229,22 @@
       <a class="tel" href="tel:+420724289129">+420 724 289 129</a>
       <a class="mail" href="mailto:ubytovani@kolodejenadluznici.cz">ubytovani@<wbr>kolodejenadluznici.cz</a>
       <p>Radek Šíma<br>Resort Koloděje s.r.o.<br>Koloděje nad Lužnicí<br>375 01 Týn nad Vltavou</p>
-      <p><a href="https://mapy.cz/zakladni?q=Resort%20Kolod%C4%9Bje%20nad%20Lu%C5%BEnic%C3%AD" rel="noopener" target="_blank" data-t="map">Otevřít trasu v Mapy.cz</a><br><a href="https://www.e-chalupy.cz/ubytovani-kolodeje-nad-luznici-resort-kolodeje-domky-o9670" rel="noopener" target="_blank" data-t="ech">Domky na e-chalupy.cz</a></p>
+      <p><a href="https://mapy.cz/zakladni?q=Resort%20Kolod%C4%9Bje%20nad%20Lu%C5%BEnic%C3%AD" rel="noopener" target="_blank" data-t="map">Otevřít trasu v Mapy.cz</a> <br><a data-ech href="https://www.e-chalupy.cz/ubytovani-kolodeje-nad-luznici-resort-kolodeje-domky-o9670" rel="noopener" target="_blank" data-t="ech">Domky na e-chalupy.cz</a></p>
     </div>
     <form id="inq" novalidate>
       <label><span data-t="about">Co vás zajímá?</span><select id="iType">
-        <option value="svatba" data-t="oWed">Svatba</option><option value="firma" data-t="oCorp">Firemní akce</option><option value="sal" data-t="oHall">Společenský sál</option><option value="wellness" data-t="oWell">Wellness</option><option value="bowling" data-t="oBowl">Bowling</option><option value="hotel" data-t="oHotel">Hotel</option><option value="pujcovna" data-t="oRent">Půjčovna</option><option value="jine" data-t="oElse" selected>Něco jiného</option></select></label>
+        <option value="domky" data-t="oCot">Domek u řeky</option><option value="resort" data-t="oAll">Celý resort</option><option value="balicek" data-t="oPack">Balíček</option><option value="svatba" data-t="oWed">Svatba</option><option value="firma" data-t="oCorp">Firemní akce</option><option value="sal" data-t="oHall">Společenský sál</option><option value="wellness" data-t="oWell">Wellness</option><option value="bowling" data-t="oBowl">Bowling</option><option value="hotel" data-t="oHotel">Hotel</option><option value="pujcovna" data-t="oRent">Půjčovna</option><option value="jine" data-t="oElse" selected>Něco jiného</option></select></label>
       <div class="two">
         <label><span data-t="name">Jméno a příjmení</span><input id="iName" autocomplete="name" required maxlength="120"></label>
         <label><span data-t="phone">Telefon</span><input id="iPhone" type="tel" autocomplete="tel" required maxlength="25"></label>
         <label><span data-t="email">E-mail</span><input id="iEmail" type="email" autocomplete="email" required maxlength="120"></label>
         <label><span data-t="when">Termín (nepovinné)</span><input id="iDate" type="date"></label>
+        <label id="hourBox" hidden><span data-t="hour">Hodina (nepovinné)</span><select id="iHour"><option value=""></option></select></label>
         <label><span data-t="count">Počet lidí (nepovinné)</span><input id="iCount" type="number" min="1" max="400" inputmode="numeric"></label>
       </div>
       <label><span data-t="msg">Zpráva</span><textarea id="iNote" rows="4" required maxlength="2000"></textarea></label>
       <label class="hp" aria-hidden="true">Web<input id="iWeb" tabindex="-1" autocomplete="off"></label>
+      <p class="small" data-t="privacy">Údaje použijeme jen k vyřízení vaší zprávy.</p>
       <button class="btn" data-t="send">Odeslat zprávu</button>
       <p class="err" id="inqMsg" role="status"></p>
     </form>
@@ -211,7 +255,7 @@
 <footer><div class="in">
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <p>© <span id="year"></span> Resort Koloděje s.r.o.</p>
-  <p><a href="#domky" data-t="navCottages">Domky</a> <a href="#areal" data-t="navArea">Areál</a> <a href="#kontakt" data-t="navContact">Kontakt</a></p>
+  <p><a href="#ubytovani" data-t="nStay">Ubytování</a> <a href="#u-zviratek">U Zvířátek</a> <a href="#kontakt" data-t="navContact">Kontakt</a></p>
 </div></footer>
 
 <dialog id="box"><button id="bClose" aria-label="Zavřít" data-ta="close">×</button><button id="bPrev" aria-label="Předchozí" data-ta="prevP">‹</button><figure><img id="bImg" alt=""><figcaption id="bCap"></figcaption></figure><button id="bNext" aria-label="Další" data-ta="nextP">›</button></dialog>
