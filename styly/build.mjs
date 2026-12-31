@@ -1,7 +1,7 @@
 // Pět vzhledů téhož webu pro porovnání. Obsah, formulář i jazyky jsou společné s public/, mění se úvod a styl.
 import { readFileSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs';
-const D = new URL('.', import.meta.url).pathname, OUT = process.argv[2] || 'demo-dist';
-const page = readFileSync(OUT + '/index.html', 'utf8');
+const D = new URL('.', import.meta.url).pathname, OUT = process.argv[2] || 'styly-dist';
+const page = readFileSync(OUT + '/soucasna.html', 'utf8');
 
 const SEC = [
   ['ubytovani', 'nStay', 'Ubytování', 'rStay', 'Domky u řeky a hotel, 100 lůžek', 'chata-modra'],
@@ -52,16 +52,14 @@ const STYLES = [
 ];
 
 for (const s of STYLES) {
-  const prev = (s.n + 3) % 5 + 1, next = s.n % 5 + 1;
-  const bar = `<div class="styl-bar"><a href="styly.html">Všechny styly</a><span><i>Styl ${s.n} z 5: </i>${s.name}</span><span class="go"><a href="styl-${prev}.html">Předchozí</a><a href="styl-${next}.html">Další</a></span></div>`;
   let demo = '', h = page
     .replace(/<section class="home">[\s\S]*?<\/section>/, () => s.home)
     .replace(/https:\/\/fonts\.googleapis\.com\/css2[^"]*/, `https://fonts.googleapis.com/css2?family=${s.fonts}&display=swap`)
     .replace('<link rel="stylesheet" href="style.css">', `<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="styl.css">\n<link rel="stylesheet" href="styl-${s.n}.css">`)
-    .replace(/<p class="demo"[^\n]*\n/, m => (demo = m, bar + '\n'))
+    .replace(/<p class="demo"[^\n]*\n/, m => (demo = m, ''))
     .replace(/      <button class="btn" data-t="send">/, m => demo + m);
   if (s.n === 1 || s.n === 5) h = h.replaceAll('img/logo.webp', 'logo-svetle.webp');
-  if (!h.includes(s.home) || !h.includes(`styl-${s.n}.css`) || !h.includes('styl-bar') || !h.includes('id="demo"')) throw new Error('Styl ' + s.n + ' se nesložil');
+  if (!h.includes(s.home) || !h.includes(`styl-${s.n}.css`) || !h.includes('id="demo"')) throw new Error('Styl ' + s.n + ' se nesložil');
   writeFileSync(`${OUT}/styl-${s.n}.html`, h);
 }
 for (const f of readdirSync(D)) if (/\.(css|webp|html)$/.test(f)) copyFileSync(D + f, `${OUT}/${f}`);

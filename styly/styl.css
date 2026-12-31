@@ -1,10 +1,4 @@
-/* společné pro všechny styly: lišta na přepínání */
-.styl-bar{display:flex;align-items:center;justify-content:space-between;gap:4px 18px;padding:0 max(2.5vw,16px);background:#000;color:#fff;font:600 15px/1.3 system-ui,sans-serif}
-.styl-bar a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px}.styl-bar .go{display:flex;gap:18px}
-.styl-bar i{font-style:normal}
-.styl-bar :focus-visible{outline-color:#fff}
+/* společné pro všechny styly */
 .demo{margin:0;padding:10px 14px;text-align:left;border-radius:6px}
 .lab{display:block}.lab b,.lab span{display:block}
-@media(max-width:640px){.styl-bar{font-size:14px}.styl-bar .go{gap:12px}}
 .home{background:none}.home h1{text-align:inherit}.top.wide{width:auto}
-@media(max-width:640px){.styl-bar a,.styl-bar span{white-space:nowrap}.styl-bar i{display:none}}

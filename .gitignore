@@ -5,3 +5,4 @@ npm_cache_clean/
 .env
 data/*.tmp
 demo-dist/
+styly-dist/
