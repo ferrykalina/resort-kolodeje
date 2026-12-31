@@ -1,0 +1,28 @@
+/* Grand hotel: hluboká říční zeleň, mosaz, oblouky */
+:root{--g:#12382f;--g2:#0c2a23;--brass:#d9b877;--pale:#eaf0ea;--ink:#10271f}
+body{background:var(--g);color:#fff;font-family:Figtree,system-ui,sans-serif}
+h1,h2,h3,.lab b,.huge,.packs b,.trips b,.facts dt,.mosaic b,.look figcaption,.tel{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:0}
+header{background:var(--g2)}header nav>a{font-weight:500}.langs button{color:#c3d2ca}.langs [aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px var(--brass)}.menu{color:#fff}
+:focus-visible{outline-color:var(--brass)}
+.btn{background:var(--brass);color:var(--ink);border-radius:0;padding-inline:30px}.btn:hover{background:#ecd197}
+.home .hotel-pic{width:100%;height:min(76vh,760px);object-position:50% 20%}
+.home::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(#12382f00,#12382fb8 55%,#12382f);pointer-events:none}
+.say{position:absolute;z-index:1;inset:auto 16px 18px;text-align:center}.say h1{text-align:center;font-size:clamp(40px,6.4vw,104px)}.say p{margin:14px auto 0;font-size:20px;max-width:44ch;text-wrap:balance}
+.arches{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(14px,1.8vw,30px);max-width:1500px;margin:auto;padding:44px max(4vw,16px) 90px}
+.arches a{text-align:center;text-decoration:none}.arches img{width:100%;aspect-ratio:3/4.6;border-radius:50vw 50vw 0 0;outline:1px solid var(--brass);outline-offset:7px;transition:outline-offset .3s}.arches a:hover img{outline-offset:2px}
+.arches .lab{padding-top:22px}.arches b{font-size:clamp(20px,1.9vw,30px);line-height:1.15}.arches .lab span{margin-top:5px;font-size:16px;color:#cfdcd5;text-wrap:balance}
+.gal{background:var(--pale);color:var(--ink)}.strip button{color:var(--ink)}.strip img{border-radius:0}.filters button{border-radius:0;background:none;color:var(--ink);border-color:var(--g);border-width:1px}.filters [aria-pressed=true]{background:var(--g);color:#fff}.arrows button{background:var(--g);color:#fff}
+.top,.top.teal,.top.wide{background:var(--g);color:#fff;grid-template-columns:1fr 1fr}.top h1{font-size:clamp(46px,6.6vw,104px)}
+.top:not(.wide){align-items:end;padding-inline-end:max(5vw,16px)}.top:not(.wide) .txt{align-self:center}.top:not(.wide) figure{height:calc(100% - 48px);min-height:440px}.top:not(.wide) figure img{border-radius:50vw 50vw 0 0}
+.top .btn,.wine .btn,.top.teal .btn{background:var(--brass);color:var(--ink)}
+.wide .txt{align-items:center;text-align:center;padding-inline:max(5vw,16px)}.jump{justify-content:center}.jump a{background:none;color:#fff;border-radius:0;box-shadow:inset 0 0 0 1px var(--brass);font-weight:500}.jump a:hover{background:var(--brass);color:var(--ink)}
+[data-view]>.in,.area{color:#fff}.facts.wide dt{color:var(--brass);font-size:30px}
+.cottages{background:var(--pale);color:var(--ink)}.pick button{color:var(--ink)}.pick span{border-radius:50vw 50vw 0 0;aspect-ratio:3/4;border-width:3px}.look figure img,.thumbs img,.panel,.packs li,.contact form,.mosaic img,.strip img{border-radius:0}.look figcaption{border-radius:0;left:0;bottom:0}
+.btn.line{background:none;box-shadow:inset 0 0 0 1px var(--g)}
+.hotel{background:var(--g2)}.whole{background:#1e5145}.huge{color:var(--brass);letter-spacing:0}
+.packs li{background:none!important;color:#fff;box-shadow:inset 0 0 0 1px var(--brass);padding:34px 28px 38px}.packs b{font-size:32px}
+.trips{background:var(--pale);color:var(--ink)}.trips b{font-size:28px}
+.contact{background:var(--g2)}input,select,textarea{border-radius:0;border-width:1px}footer{background:#081d18}
+@media(max-width:1000px){header nav{background:var(--g2);border-color:var(--brass)}.arches{grid-template-columns:repeat(3,1fr);row-gap:36px}.arches .lab span{display:none}}
+@media(max-width:860px){.top,.top.teal{grid-template-columns:minmax(0,1fr)}.top:not(.wide){padding-inline:16px}.top:not(.wide) figure{height:auto;min-height:0;aspect-ratio:4/3.6;margin-top:24px}.top:not(.wide) .txt{padding-inline:0}}
+@media(max-width:640px){.home .hotel-pic{height:min(66svh,520px);object-position:66% 20%}.say h1{hyphens:none}.say p{font-size:17px}.arches{gap:26px 14px;padding-block:30px 60px}.arches img{outline-offset:4px;aspect-ratio:3/4.2}.arches b{font-size:18px}}

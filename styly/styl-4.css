@@ -1,0 +1,30 @@
+/* Mozaika: celý resort na jedné obrazovce, barvy z loga */
+:root{--ink:#101820;--R:clamp(18px,2vw,32px)}
+body{font-family:Onest,system-ui,sans-serif}
+h1,h2,h3,.lab b,.huge,.packs b,.trips b,.facts dt,.mosaic b,.look figcaption,.tel{font-family:Unbounded,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em}
+h1{font-size:clamp(32px,4.4vw,68px)}h2{font-size:clamp(27px,3.3vw,48px)}h3,.panel h3{font-size:22px}
+header{padding-block:4px}.logo img{height:84px}.home{padding:4px clamp(10px,1.2vw,20px) 20px}
+.bento,.tiles{gap:clamp(10px,1vw,16px)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(150px,1fr));height:calc(100vh - 150px);min-height:600px;max-height:980px}
+.tiles{display:contents}.bento a{position:relative;overflow:hidden;border-radius:var(--R);text-decoration:none;background:var(--t);color:var(--tc,var(--ink))}
+.main{grid-area:1/1/3/4}.main img,.tiles img{position:absolute;inset:0;width:100%;height:100%;transition:scale .5s cubic-bezier(.2,.7,.2,1)}.main img{object-position:62% 22%}.bento a:hover img{scale:1.04}
+.main h1{position:absolute;left:0;bottom:0;max-width:11em;background:#fff;padding:18px 28px 6px 6px;border-top-right-radius:var(--R);font-size:clamp(26px,3.1vw,54px);line-height:1.1}
+.tiles .lab{position:absolute;left:0;bottom:0;z-index:1;max-width:100%;background:var(--t);padding:12px 20px 14px;border-top-right-radius:var(--R)}.tiles b{font-size:clamp(17px,1.45vw,25px);line-height:1.2}.tiles .lab span{font-size:15px;font-weight:500;line-height:1.3}
+.s-ubytovani{--t:#38b6ff;grid-area:1/4/2/5}.s-bowling{--t:#f3960a;grid-area:2/4/3/5}.s-wellness{--t:#b2003e;--tc:#fff;grid-area:3/1/4/2}.s-pujcovna{--t:#1d7579;--tc:#fff;grid-area:3/2/4/3}.s-sal{--t:#f1ede2;grid-area:3/3/4/4}.s-u-zviratek{--t:#ff6d32;grid-area:3/4/4/5}
+.gal{padding-top:44px}.strip img{border-radius:var(--R)}.arrows button{background:#38b6ff}.filters button{border:0;background:#f1ede2}
+.top{margin:4px clamp(10px,1.2vw,20px) 0;gap:clamp(10px,1vw,16px);background:none!important;color:var(--ink)}.top h1{font-size:clamp(36px,5vw,80px)}
+.top .txt{border-radius:var(--R);background:var(--t);color:var(--tc,var(--ink));padding:clamp(26px,3.4vw,56px)}.top figure img{border-radius:var(--R)}
+.sky{--t:#38b6ff}.amber{--t:#f3960a}.wine{--t:#b2003e;--tc:#fff}.top.teal{--t:#1d7579;--tc:#fff}.top.cream{--t:#f1ede2}.orange{--t:#ff6d32}
+.jump a{font-weight:600}.facts.wide dt{font-size:20px;line-height:1.25;margin-bottom:6px}.facts dt{font-size:17px}
+.cottages,.pair article,.packs,.trips,.contact{margin-inline:clamp(10px,1.2vw,20px);border-radius:var(--R)}.cottages{margin-top:clamp(10px,1vw,16px)}
+.pair{gap:clamp(10px,1vw,16px);padding-top:clamp(10px,1vw,16px);margin-inline:clamp(10px,1.2vw,20px)}.pair article{margin:0;overflow:hidden}
+.look figure img,.panel,.contact form,.packs li,.mosaic img{border-radius:var(--R)}.pick span{border-radius:34%}.look figcaption{font-size:16px;padding:9px 18px}
+.packs li{padding:30px 26px 34px}.packs b{font-size:21px}.trips b{font-size:19px}.mosaic b{font-size:17px}.huge{letter-spacing:-.08em;font-size:clamp(100px,13vw,200px)}
+.tel{font-size:clamp(24px,2.5vw,36px)}.contact{margin-bottom:clamp(10px,1vw,16px)}footer{border-radius:var(--R) var(--R) 0 0;margin-inline:clamp(10px,1.2vw,20px)}
+@media(max-width:1000px){
+ .bento{height:auto;max-height:none;min-height:0;grid-template-columns:repeat(3,1fr);grid-template-rows:none;grid-auto-rows:clamp(150px,25vw,240px)}.bento a{grid-area:auto}.main{grid-column:1/-1!important;grid-row:span 2!important}
+ .tiles .lab span{display:none}.tiles .lab{padding:10px 16px}
+}
+@media(max-width:860px){.top:not(.wide) figure{height:clamp(230px,50vw,380px)}.top .txt{padding:28px 22px 32px}}
+@media(max-width:640px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:34vw}.main{grid-row:span 3!important}.main img{object-position:66% 30%}.main h1{padding:14px 20px 4px 4px;font-size:7.6vw;hyphens:none}.tiles b{font-size:16px}h1,h2{hyphens:none}.logo img{height:70px}.mosaic b{font-size:15px}.pair{grid-template-columns:minmax(0,1fr)}}
+.contact{margin-top:clamp(10px,1vw,16px)}

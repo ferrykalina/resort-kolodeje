@@ -1,0 +1,27 @@
+/* Retro plakát: cestovní plakát ze 60. let a poštovní známky */
+:root{--sky3:#9fdbe6;--ink:#17343b;--red:#b2003e;--or:#ff6d32;--ye:#ffc93c;--dk:#156a80}
+body{background:var(--sky3);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif}
+h1,h2,h3,.lab b,.huge,.packs b,.trips b,.facts dt,.mosaic b,.look figcaption,.tel{font-family:"Paytone One",system-ui,sans-serif;font-weight:400;letter-spacing:-.01em}
+header{background:var(--sky3)}header nav>a{font-weight:800}.langs button{color:var(--ink)}.langs [aria-pressed=true]{box-shadow:inset 0 -4px var(--red)}
+.btn{background:var(--red);border-radius:12px;font-weight:800;box-shadow:0 5px 0 #6d0026}.btn:hover{background:#c91450}.btn:active{translate:0 3px;box-shadow:0 2px 0 #6d0026}
+.home{overflow:hidden;text-align:center}.home h1{color:var(--red);font-size:clamp(42px,6.7vw,124px);line-height:1;padding:4px 16px 0;position:relative;z-index:1}
+.art{display:block;width:100%;height:clamp(300px,62vh,720px);margin-top:-1.5vw;overflow:visible}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,40px);padding:clamp(20px,3vw,44px) max(7vw,16px) clamp(60px,7vw,100px);background:var(--dk)}
+.stamps a{--r:9px;background:#fff6e2;padding:17px;text-decoration:none;transition:rotate .25s,translate .25s;-webkit-mask:conic-gradient(#000 0 0) content-box,radial-gradient(circle var(--r),#0000 97%,#000) calc(var(--r)*-1.5) calc(var(--r)*-1.5)/calc(var(--r)*3) calc(var(--r)*3) round}
+.stamps a:hover{rotate:-1.5deg;translate:0 -5px}.stamps img{width:100%;aspect-ratio:4/3}
+.stamps .lab{padding:12px 6px 4px}.stamps b{font-size:clamp(24px,2.5vw,40px);line-height:1.1;color:var(--red)}.stamps .lab span{font-weight:700;font-size:17px}
+.stamps a:nth-child(2) b,.stamps a:nth-child(6) b{color:#b5430f}.stamps a:nth-child(3) b,.stamps a:nth-child(4) b{color:#156a80}
+.gal{background:var(--ye)}.strip img{border:8px solid #fff6e2;border-radius:0}.filters button{border-width:2.5px;border-radius:12px;background:none;font-weight:800}.filters [aria-pressed=true]{background:var(--ink)}.arrows button{border-radius:12px;background:var(--ink);color:#fff}
+.top h1{font-size:clamp(50px,7.4vw,122px);line-height:.98}
+.top:not(.wide){padding-bottom:46px;-webkit-mask:var(--m);mask:var(--m);--m:conic-gradient(#000 0 0) 0 0/100% calc(100% - 24px) no-repeat,radial-gradient(28px 24px at 50% 0,#000 98%,#0000) 50% 100%/56px 24px repeat-x}
+.top:not(.wide) figure{margin:34px max(4vw,16px) 0 0}.top:not(.wide) figure img{border:12px solid #fff6e2}
+.amber{background:var(--ye)}.wine{background:var(--red)}.wine .btn{box-shadow:0 5px 0 #d9b2bf}.top.teal{background:var(--dk)}.top.teal .btn{box-shadow:0 5px 0 #a8cdd6}.top.cream{background:#fff6e2}.orange{background:#ff8a57}.sky{background:var(--sky3)}
+.jump a{border-radius:12px;font-weight:800;background:#fff6e2}.jump a:hover{background:var(--red)}.facts.wide dt{color:var(--red);font-size:28px}
+.look figure img,.thumbs img{border-radius:0;border:8px solid #fff6e2}.look figcaption{border-radius:12px;left:26px;bottom:26px}.pick span{border-radius:14px}.panel,.contact form{border-radius:16px;background:#fff6e2}.btn.line{background:none;box-shadow:inset 0 0 0 3px var(--ink)}
+.hotel{background:#fff6e2}.whole{background:var(--or)}.huge{color:#fff6e2;text-shadow:7px 7px 0 var(--red)}
+.packs{background:var(--sky3)}.packs li{border-radius:16px}.p2{background:var(--ye)}.p3{background:var(--dk)}.trips{background:#fff6e2}.trips b{color:var(--red)}.mosaic img{border-radius:0;border:8px solid #fff6e2}
+.contact{background:var(--dk)}input,select,textarea{border-width:2px;border-color:var(--ink)}footer{background:var(--ink)}
+@media(max-width:1000px){header nav{background:var(--sky3);border-color:var(--red)}}
+@media(max-width:860px){.stamps{grid-template-columns:1fr 1fr;padding-inline:16px;gap:16px}.top:not(.wide) figure{margin:20px 16px 0}.stamps a{--r:6px;padding:11px}}
+@media(max-width:640px){.home h1{hyphens:none;font-size:13.4vw}.art{height:44svh;margin-top:0}.stamps .lab span{font-size:15px;line-height:1.3}.stamps b{font-size:22px}}
+.cottages{background:var(--ye)}
