@@ -43,12 +43,29 @@ ${tree(90, 408, 1)}${tree(168, 416, .74)}${tree(258, 414, .9)}${tree(1350, 412, 
 </svg>`;
 })();
 
+/* průlet: texty kapitol, fotky slouží jako záloha tam, kde není WebGL nebo je vypnutý pohyb */
+const chap = (img, head, text, link = '') => `<article>${img ? `<img src="img/${img}.webp" alt="">` : ''}<div>${head}${text}${link}</div></article>`;
+const go = (id, k, n) => `<a class="btn" href="#${id}" data-t="${k}">${n}</a>`;
+const FLY = `<section class="home fly"><div class="stage"><canvas aria-hidden="true"></canvas>
+${chap('hero-hotel-vizualizace', H1, '<p data-t="fHint">Posouvejte stránku dolů a projděte se resortem.</p>')}
+${chap('bowling-vizualizace', '<h2 data-t="bH">Bowling</h2>', '<p data-t="rBowl">Dvě dráhy a sport bar</p>', go('bowling', 'fMore', 'Prohlédnout'))}
+${chap('bazen-vizualizace', '<h2 data-t="navWellness">Wellness</h2>', '<p data-t="rWell">Bazén, vířivka a sauny</p>', go('wellness', 'fMore', 'Prohlédnout'))}
+${chap('hero-reka', '<h2 data-t="gRiver">Řeka Lužnice</h2>', '<p data-t="rRent">Na vodu i na souš</p>', go('pujcovna', 'nRent', 'Půjčovna'))}
+${chap('chata-modra', '<h2 data-t="cotH">Domky u řeky</h2>', '<p data-t="cotP">Pět barevných domků přímo u Lužnice.</p>', go('domky', 'fMore', 'Prohlédnout'))}
+${chap('chatky-loznice', '<h2>100 <span data-t="wholeH">lůžek na jednom místě</span></h2>', '', go('skupiny', 'jAll', 'Pro skupiny'))}
+${chap('sal-vizualizace', '<h2 data-t="sH">Sál až pro 400 lidí</h2>', '<p data-t="sP">Svatby, oslavy, firemní večírky i koncerty.</p>', go('sal', 'fMore', 'Prohlédnout'))}
+<article class="end"><div><h2 data-t="fEnd">Kdy přijedete?</h2>${go('kontakt', 'fWrite', 'Napsat nám')}<div class="ends">${SEC.map(([id, k, n]) => `<a href="#${id}" data-t="${k}">${n}</a>`).join('')}</div></div></article>
+<nav class="stops" aria-label="Průlet" data-ta="fNav">${[['fHotel', 'Hotel'], ['bH', 'Bowling'], ['navWellness', 'Wellness'], ['gRiver', 'Řeka Lužnice'], ['cotH', 'Domky u řeky'], ['fRoom', 'Pokoje'], ['nHall', 'Sál'], ['navContact', 'Kontakt']].map(([k, n]) => `<a href="#galerie"><span data-t="${k}">${n}</span></a>`).join('')}</nav>
+<a class="leap" href="#galerie" data-t="fSkip">Přeskočit průlet</a></div></section>`;
+const FLYT = { en: { fHint: 'Scroll down and walk through the resort.', fMore: 'Take a look', gRiver: 'The Lužnice river', fEnd: 'When are you coming?', fWrite: 'Write to us', fNav: 'Tour', fHotel: 'Hotel', fRoom: 'Rooms', fSkip: 'Skip the tour' }, de: { fHint: 'Scrollen Sie nach unten und gehen Sie durch das Resort.', fMore: 'Ansehen', gRiver: 'Der Fluss Lužnice', fEnd: 'Wann kommen Sie?', fWrite: 'Schreiben Sie uns', fNav: 'Rundgang', fHotel: 'Hotel', fRoom: 'Zimmer', fSkip: 'Rundgang überspringen' } };
+
 const STYLES = [
   { n: 1, name: 'Grand hotel', fonts: 'Marcellus&family=Figtree:wght@400;500;600;700', home: `<section class="home">${HOTEL}<div class="say">${H1}${LEAD}</div></section>${nav('arches')}` },
   { n: 2, name: 'Magazín', fonts: 'Gloock&family=Instrument+Sans:wght@400;500;600;700', home: `<section class="home">${H1}${HOTEL}<div class="say">${LEAD}<a class="btn" href="#ubytovani" data-t="nStay">Ubytování</a></div></section>${nav('story')}` },
   { n: 3, name: 'Retro plakát', fonts: 'Paytone+One&family=Nunito+Sans:wght@400;600;700;800', home: `<section class="home">${H1}${poster}</section>${nav('stamps')}` },
   { n: 4, name: 'Mozaika', fonts: 'Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700', home: `<section class="home bento"><a class="main" href="#ubytovani">${HOTEL}${H1}</a>${nav('tiles')}</section>` },
   { n: 5, name: 'Film', fonts: 'Sofia+Sans+Extra+Condensed:wght@600;700;800&family=Sofia+Sans:wght@400;500;600;700', home: `<section class="home">${H1}${nav('reel', (x, i) => link(x, i ? x[5] : 'hero-hotel-vizualizace'))}</section>` },
+  { n: 6, name: 'Průlet', fonts: 'Cormorant:wght@500;600&family=Manrope:wght@400;500;600;700', home: FLY },
 ];
 
 for (const s of STYLES) {
@@ -58,9 +75,10 @@ for (const s of STYLES) {
     .replace('<link rel="stylesheet" href="style.css">', `<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="styl.css">\n<link rel="stylesheet" href="styl-${s.n}.css">`)
     .replace(/<p class="demo"[^\n]*\n/, m => (demo = m, ''))
     .replace(/      <button class="btn" data-t="send">/, m => demo + m);
-  if (s.n === 1 || s.n === 5) h = h.replaceAll('img/logo.webp', 'logo-svetle.webp');
+  if (s.n === 6) h = h.replace('<link rel="stylesheet" href="styl-6.css">', '<link rel="stylesheet" href="styl-5.css">\n$&').replace('<script src="app.js"></script>', () => `<script>for (const l of ['en', 'de']) Object.assign(I18N[l], ${JSON.stringify(FLYT)}[l]);</script>\n<script src="app.js"></script>\n<script src="prulet.js"></script>`);
+  if (s.n === 1 || s.n > 4) h = h.replaceAll('img/logo.webp', 'logo-svetle.webp');
   if (!h.includes(s.home) || !h.includes(`styl-${s.n}.css`) || !h.includes('id="demo"')) throw new Error('Styl ' + s.n + ' se nesložil');
   writeFileSync(`${OUT}/styl-${s.n}.html`, h);
 }
-for (const f of readdirSync(D)) if (/\.(css|webp|html)$/.test(f)) copyFileSync(D + f, `${OUT}/${f}`);
+for (const f of readdirSync(D)) if (/\.(css|webp|html|js)$/.test(f)) copyFileSync(D + f, `${OUT}/${f}`);
 for (const f of readdirSync(D + 'nahledy')) copyFileSync(D + 'nahledy/' + f, `${OUT}/img/nahled-${f}`);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Vzhledy webu Resort Koloděje</title>
-<meta name="claude:search" content="Porovnání šesti vzhledů webu Resort Koloděje: současná verze a pět dalších stylů (Grand hotel, Magazín, Retro plakát, Mozaika, Film). Každý styl se dá otevřít, proklikat a přepnout mezi zobrazením na počítači a na telefonu.">
+<meta name="claude:search" content="Porovnání sedmi vzhledů webu Resort Koloděje: současná verze a šest dalších stylů (Průlet s 3D průchodem celým resortem, Grand hotel, Magazín, Retro plakát, Mozaika, Film). Každý styl se dá otevřít, proklikat a přepnout mezi zobrazením na počítači a na telefonu.">
 <link rel="icon" href="img/logo.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap">
 <style>
@@ -39,6 +39,7 @@ h2{font-size:30px;line-height:1.15;margin-top:14px}a:hover h2{text-decoration:un
 {
 const $ = i => document.getElementById(i);
 const L = [
+  ['styl-6', '6', 'Průlet', 'Posouváním stránky proletíte celým resortem: vraty hotelu na bowling, k bazénu, k řece, do domku a na sál.'],
   ['soucasna', '0', 'Současná verze', 'Hotel přes celou šířku, modrá z loga a kulaté fotky.'],
   ['styl-1', '1', 'Grand hotel', 'Tmavá zeleň, mosaz a oblouky. Klidný a elegantní, hodí se ke svatbám a wellness.'],
   ['styl-2', '2', 'Magazín', 'Bílá, vínová a velké titulky. Fotky mají nejvíc prostoru.'],
@@ -58,7 +59,7 @@ function fit() {
   $('pc').setAttribute('aria-pressed', mode === 'pc'); $('tel').setAttribute('aria-pressed', mode === 'tel');
 }
 function go() {
-  const x = L.find(l => '#' + l[0] === location.hash); $('v').hidden = !x; document.body.style.overflow = x ? 'hidden' : '';
+  const x = L.find(l => '#' + l[0] === (location.hash || '#styl-6')); $('v').hidden = !x; document.body.style.overflow = x ? 'hidden' : '';
   if (x && open !== x[0]) { const o = $('f'), n = o.cloneNode(); n.src = x[0] + '.html'; o.replaceWith(n); open = x[0]; } // nový rámec, aby tlačítko Zpět nepřeskakovalo mezi styly
   for (const b of $('tabs').children) b.setAttribute('aria-pressed', !!x && b.dataset.h === x[0]);
   if (x) $('f').title = 'Náhled: ' + x[2];

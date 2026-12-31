@@ -1,0 +1,27 @@
+/* Průlet: scrollováním letíte resortem */
+:root{--n:#06222b;--n2:#0b313d;--sk:#e9d9b8}
+body{font-variant-numeric:lining-nums;background:var(--n);font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3,.lab b,.huge,.packs b,.trips b,.facts dt,.mosaic b,.look figcaption,.tel{font-family:Cormorant,Georgia,serif;font-weight:500;letter-spacing:-.015em}
+h2{font-size:clamp(42px,5.4vw,88px);line-height:.98}.top h1{font-size:clamp(60px,9.5vw,170px);line-height:.88}
+.btn,.top .btn,.wine .btn,.top.teal .btn{background:#fff;color:#06222b;border-radius:99px;font-weight:600}.btn:hover{background:var(--sk)}
+.panel .btn,.contact form .btn{background:var(--n);color:#fff}.panel .btn.line{background:none;color:var(--n)}.whole{background:var(--sk)}.whole .btn{background:var(--n)}
+header{transition:background .4s}.at-uvod header{position:fixed;left:0;right:0;background:linear-gradient(#06222bd9,#06222b00);padding-bottom:26px}.past .at-uvod header{background:var(--n);padding-bottom:6px}
+.langs [aria-pressed=true]{box-shadow:inset 0 -2px var(--sk)}.arrows button{border-radius:50%;background:#fff}.filters button,.jump a{border-radius:99px}.jump a:hover{background:#fff}.pick [aria-checked=true] span{border-color:#fff}
+.packs li{background:none!important;color:#fff;border-top:1px solid #fff6;padding:22px 0}
+.fly{height:1350vh;padding:0}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--n)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.on canvas{opacity:1}
+.fly:not(.flat) article>img{display:none}.fly:not(.flat):not(.on) article:first-of-type>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-position:56% 50%}
+.fly article{position:absolute;inset:0;pointer-events:none}.fly article:not(:first-of-type){visibility:hidden}
+.fly article>div{position:absolute;left:max(4vw,18px);right:max(4vw,18px);bottom:clamp(30px,7vh,76px);max-width:1100px}
+.fly article::before{content:"";position:absolute;inset:32% 0 -12vh;background:linear-gradient(#06222b00,#06222bb0 62%,#06222bf0)}
+.fly .btn,.fly .ends a{pointer-events:auto}
+.fly h1,.fly h2{color:#fff;font-size:clamp(50px,8.4vw,150px);line-height:.88;padding:0;text-align:left;text-wrap:balance}.fly p{color:#fff;font-size:clamp(17px,1.5vw,23px);margin-top:18px;max-width:40ch}.fly .btn{margin-top:22px}
+.fly .end>div{bottom:auto;top:50%;translate:0 -50%;max-width:none}.fly .end::before{inset:0;background:var(--n)}
+.ends{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:12px 26px;margin-top:clamp(28px,6vh,64px);padding-top:20px;border-top:1px solid #fff5}.ends a{color:#fff;font:500 clamp(24px,2.3vw,38px)/1.2 Cormorant,serif;text-decoration:none;padding:6px 0}.ends a:hover{color:var(--sk)}
+.stops{position:absolute;right:max(1.6vw,12px);top:50%;translate:0 -50%;display:grid}.stops a{display:flex;justify-content:flex-end;align-items:center;gap:12px;min-height:34px;color:#fff;font-size:15px;font-weight:600;text-decoration:none;text-shadow:0 1px 8px #000a}.stops a::after{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;transition:scale .3s,background .3s}.stops a[aria-current]::after{background:#fff;scale:1.5}.stops span{opacity:0;transition:opacity .25s}.stops a:hover span,.stops a:focus-visible span,.stops a[aria-current] span{opacity:1}
+.leap{position:absolute;right:max(4vw,18px);bottom:clamp(20px,4vh,40px);color:#fff;font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center;text-underline-offset:5px}
+.flat{height:auto}.flat .stage{position:static;height:auto}.flat canvas,.flat .stops,.flat .leap{display:none}.flat article,.fly.flat article:not(:first-of-type){position:relative;height:88vh;visibility:visible}.flat article>img{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:1000px){header nav{background:var(--n)}.ends{grid-template-columns:repeat(3,auto)}}
+@media(max-width:860px){.fly h1,.fly h2{font-size:clamp(48px,14vw,96px);hyphens:none}.home h1{white-space:normal}.stops span{display:none}.ends{grid-template-columns:1fr 1fr;justify-content:start;gap:4px 34px}.leap{bottom:auto;top:98px;font-size:14px;text-shadow:0 1px 8px #000}.fly article>div{padding-right:26px}}
+.stops,.leap{transition:opacity .3s,visibility .3s}.fin .stops,.fin .leap{opacity:0;visibility:hidden}
+.flat article{overflow:hidden}.flat article::before{z-index:1}.flat article>div{z-index:2}
